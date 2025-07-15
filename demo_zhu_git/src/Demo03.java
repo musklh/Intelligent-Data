@@ -1,7 +1,5 @@
 /**
- * @Description 这是一个测试类
- * @Date 2025/7/15
- * @Version 1.2.3
+ * 这是一个测试类
  */
 public class Demo03 {
 

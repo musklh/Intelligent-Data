@@ -1,0 +1,238 @@
+{
+  "conversations": [
+    {
+      "id": 1,
+      "title": "Q1 Sales Data Analysis",
+      "date": "2024-04-25"
+    },
+    {
+      "id": 2,
+      "title": "January Customer Feedback Review",
+      "date": "2024-02-19"
+    },
+    {
+      "id": 3,
+      "title": "Website Traffic Insights",
+      "date": "2024-04-20"
+    },
+    {
+      "id": 4,
+      "title": "Marketing Campaign ROI",
+      "date": "2024-03-15"
+    }
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "conversationId": 1,
+      "type": "agent",
+      "content": "Hello! I'm ready to analyze your Q1 sales data. Please provide your specific instructions.",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuA4n3DwFF_4CNdc8KTvA2uXnmTH-I7iEupK77SfzgVWYK6v-FjOSOhvjwEkGvqMN9B8r86A1Q-LF4YtROUFNBbWTtvCpBGN2DK3zy14M-iXKd9ou5NrsnOhjL8Qb6vSU3xNnmEfM5aRUyanRT44g-zl-AZjh8JUr9SsXWIYmXzPWm4KKzmR6Y8bagxnBuOGpO5-P2ub-KovZJqiPTtEUwfZm2mrz1tbfHs3Tg_gOYKxa2G35mcmStmYpeQjsIUKyDo9LryrblyB1-07"
+    },
+    {
+      "id": 2,
+      "conversationId": 1,
+      "type": "user",
+      "content": "Can you generate a summary table of sales by product category and region for the first quarter?",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuDVUBlNg0ACI3inGKAOmj4WWYKHk5t7mFjgzcf0dHCWQqXjV8WGh4n8OUWp7k-qmDg_9hQYkAnPoBQNPlwY62pZ0-x0A9A_YxLKSOnVTVk4H03HrMDQ6S-Zo-i5tq7K3iMc8amMCGAn6XqOrZPHagqRVgmEQFswCtccKdsIVK6A0rQ137HDvnUo20YIbADYiXphdg0BBQoCV58Fnw5ZC_v9lJW5loaqlsWa61j2MNoulSsFivZPxKMQbU9c3sIKl5XpWRGiTqasBz8D"
+    },
+    {
+      "id": 3,
+      "conversationId": 1,
+      "type": "agent",
+      "isTable": true,
+      "content": "Of course. Here is the sales data breakdown for Q1:\n\n**Q1 Sales Summary by Category and Region**\n\n| Category | Region | Total Sales |\n|---|---|---|\n| Electronics | North America | $1,250,000 |\n| Apparel | Europe | $850,000 |\n| Home Goods | Asia | $620,000 |\n| Books | North America | $150,000 |",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCtSYF8Yxc5_NrvJcw0ezjYV5rluO05Uo-y0cSf8LFtyeYvy8gjtzsVQZnse1lxKFtgwC_XAXUX93QBR_8J3ew6kwkaRubup5ZA2CM_9R879EM6ZzKCRZ77QfnHrl44ytByl-cjnJf8M4Yid4Gfue0PcnWLuVUT-FCi-uZHI0JizgRG7ySeosWL9RCUjZtPUJ0N412zAoCEdycYCX5FCJommYKM9dIz7PcXiu8NgTLOUk4zIcRAgZXq87QW59CVGjyHMXBmd4sTmKWK"
+    },
+    {
+      "id": 4,
+      "conversationId": 2,
+      "type": "agent",
+      "content": "Let's review the customer feedback from January. What aspects are you most interested in?",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCD2phqUzWJO9i-WQsmmB5cqNo55OXOa1jpVvpiTX-ebZlmIAb9dzL8rXZcVAPwZfIWFroKSVfzaEeIExsoz4IrYn7cb0hzTTJFClWAviNQDYQVFKwFRz8puqioHyEou4cm7DiA1NGm2lZ7sqXbykyWeV2RAe3V-wjNcUn6L0-dBCSIHrO2Rf8BnM2kZAjKysgGi9Ij8cyTqRB_XRuuEf6xo4B6BENJbPWXAz0VYvFvlKPKdGCDGZNCFEIAqUlTx4M5NqtzZ3tWXuhP"
+    },
+    {
+      "content": "您能否生成第一季度按产品类别和地区划分的销售额汇总表？\n",
+      "dataSource": "sales_q1_2024",
+      "id": 5
+    },
+    {
+      "content": "您能否生成第一季度按产品类别和地区划分的销售额汇总表？\n",
+      "dataSource": "sales_q1_2024",
+      "id": 6
+    },
+    {
+      "content": "您能否生成第一季度按产品类别和地区划分的销售额汇总表",
+      "dataSource": "",
+      "id": 7
+    },
+    {
+      "content": "您能否生成第一季度按产品类别和地区划分的销售额汇总表",
+      "dataSource": "",
+      "id": 8
+    },
+    {
+      "content": "介绍一下你自己",
+      "dataSource": "",
+      "id": 9
+    }
+  ],
+  "datasources": [
+    {
+      "value": "",
+      "label": "Select a Data Source..."
+    },
+    {
+      "value": "sales_q1_2024",
+      "label": "Sales Data (Q1 2024)"
+    },
+    {
+      "value": "customer_feedback_jan",
+      "label": "Customer Feedback (Jan 2024)"
+    },
+    {
+      "value": "website_analytics_q1",
+      "label": "Website Analytics (Q1 2024)"
+    },
+    {
+      "value": "marketing_campaigns_2024",
+      "label": "Marketing Campaigns (2024)"
+    }
+  ],
+  "agents": [
+    {
+      "id": 1,
+      "name": "Sales Analyst",
+      "description": "Analyzes sales data and provides insights.",
+      "compatible": "Sales Data, CRM Exports",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuB0tsX4smz7Riiv0KuBo0i6NXSRKYEywD9FQHdO1zM2UpZSHAXlJB5OEvqhte8rnoNh7HKM7ZVZKoGVmNyhArUDVvsZvBedEggO2GPWa71t0b9Wd1GUJbXWBAKHp8j1qr6FCPNJQoPegqOiHeazan90M_EE6CBzLh5Js8j3_zX-hdXPrPvB_kOOuhL7GxBz4NjSA0GwbDc4XoKzK-dRgJH7p_XOsOOcpXWCQzvoWM-vZzt3uqkBx6Ufb8mHnaug5RBfyCi94qMb-R52",
+      "selected": true
+    },
+    {
+      "id": 2,
+      "name": "Customer Insights Specialist",
+      "description": "Analyzes customer feedback and identifies trends.",
+      "compatible": "Survey Results, Support Tickets",
+      "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuCD2phqUzWJO9i-WQsmmB5cqNo55OXOa1jpVvpiTX-ebZlmIAb9dzL8rXZcVAPwZfIWFroKSVfzaEeIExsoz4IrYn7cb0hzTTJFClWAviNQDYQVFKwFRz8puqioHyEou4cm7DiA1NGm2lZ7sqXbykyWeV2RAe3V-wjNcUn6L0-dBCSIHrO2Rf8BnM2kZAjKysgGi9Ij8cyTqRB_XRuuEf6xo4B6BENJbPWXAz0VYvFvlKPKdGCDGZNCFEIAqUlTx4M5NqtzZ3tWXuhP",
+      "selected": false
+    }
+  ],
+  "stats": [
+    {
+      "label": "Tasks in Progress",
+      "value": "3"
+    },
+    {
+      "label": "Reports Completed This Month",
+      "value": "18"
+    },
+    {
+      "label": "Total Data Sources",
+      "value": "6"
+    }
+  ],
+  "dashboard_datasources": [
+    {
+      "id": 1,
+      "name": "Sales Data (Q1 2024)",
+      "type": "CSV",
+      "status": "积极的",
+      "typeIcon": "description",
+      "iconColor": "text-green-500",
+      "statusColor": "bg-green-100 text-green-800",
+      "created": "2024-01-15"
+    },
+    {
+      "id": 2,
+      "name": "Customer Feedback (Jan 2024)",
+      "type": "PostgreSQL",
+      "typeIcon": "storage",
+      "iconColor": "text-blue-500",
+      "status": "Active",
+      "statusColor": "bg-green-100 text-green-800",
+      "created": "2024-02-20"
+    },
+    {
+      "id": 3,
+      "name": "Website Analytics (Q1 2024)",
+      "type": "API",
+      "typeIcon": "api",
+      "iconColor": "text-purple-500",
+      "status": "Active",
+      "statusColor": "bg-green-100 text-green-800",
+      "created": "2024-03-10"
+    },
+    {
+      "id": 4,
+      "name": "Old Sales Data (2023)",
+      "type": "CSV",
+      "typeIcon": "description",
+      "iconColor": "text-gray-500",
+      "status": "Inactive",
+      "statusColor": "bg-gray-100 text-gray-800",
+      "created": "2023-12-01"
+    },
+    {
+      "id": 5,
+      "name": "Support Tickets (Live)",
+      "type": "API",
+      "typeIcon": "api",
+      "iconColor": "text-red-500",
+      "status": "Error",
+      "statusColor": "bg-red-100 text-red-800",
+      "created": "2024-01-01"
+    }
+  ],
+  "reports": [
+    {
+      "id": 1,
+      "name": "Q1 2024 Sales Summary",
+      "dataSource": "Sales Data (Q1 2024)",
+      "created": "2025-06-24",
+      "duration": "00:15:00",
+      "status": "Completed",
+      "statusColor": "bg-green-100 text-green-800",
+      "content": "### Q1 2024 Sales Performance\n\n**Overall Summary:** A record-breaking quarter with a 15% increase in revenue YoY.\n\n| Region | Total Sales | Top Product |\n|---|---|---|\n| North America | $2,150,000 | Pro-Widget Max |\n| Europe | $1,820,000 | Eco-Friendly Widget |\n| Asia-Pacific | $980,000 | Widget Lite |"
+    },
+    {
+      "id": 2,
+      "name": "Jan Customer Feedback Analysis",
+      "dataSource": "Customer Feedback (Jan 2024)",
+      "created": "2024-02-05",
+      "duration": "00:22:00",
+      "status": "Processing",
+      "statusColor": "bg-blue-100 text-blue-800",
+      "content": "### January Customer Feedback Deep Dive\n\n**Status:** Analysis is currently processing. Initial keyword extraction suggests a high volume of discussion around 'user interface' and 'performance'."
+    },
+    {
+      "id": 3,
+      "name": "Q1 Website Traffic Report",
+      "dataSource": "Website Analytics (Q1 2024)",
+      "created": "2024-04-02",
+      "duration": "00:08:00",
+      "status": "Completed",
+      "statusColor": "bg-green-100 text-green-800",
+      "content": "### Q1 Website Traffic Insights\n\n**Key Metrics:**\n- **Unique Visitors:** 1.2M (+20% vs Q4)\n- **Bounce Rate:** 45% (-5% vs Q4)\n- **Top Referrer:** Organic Search (65%)"
+    },
+    {
+      "id": 4,
+      "name": "Weekly Digest",
+      "dataSource": "Sales Data (Q1 2024)",
+      "created": "2024-04-22",
+      "duration": "00:03:00",
+      "status": "Pending",
+      "statusColor": "bg-yellow-100 text-yellow-800",
+      "content": "This report is scheduled to run at 5 PM daily."
+    },
+    {
+      "id": 5,
+      "name": "Legacy Data Import Check",
+      "dataSource": "Old Sales Data (2023)",
+      "created": "2024-01-10",
+      "duration": "00:45:00",
+      "status": "Failed",
+      "statusColor": "bg-red-100 text-red-800",
+      "content": "### Legacy Data Import Failure\n\n**Error Details:**\n- **Timestamp:** 2024-01-10 09:15:23 UTC\n- **Reason:** Inconsistent column mapping for 'RegionID'. The source file contains unexpected values.\n- **Recommendation:** Please clean the source CSV and re-initiate the import process."
+    }
+  ]
+}

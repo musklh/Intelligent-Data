@@ -1,0 +1,13 @@
+{
+  "/api/conversations": "/conversations",
+  "/api/conversations/:id": "/conversations/:id",
+  "/api/conversations/:conversationId/messages": "/messages?conversationId=:conversationId",
+  "/api/datasources": "/datasources",
+  "/api/agents": "/agents",
+  "/api/stats": "/stats",
+  "/api/dashboard/datasources": "/dashboard_datasources",
+  "/api/dashboard/datasources/:id": "/dashboard_datasources/:id",
+  "/api/reports": "/reports",
+  "/api/reports/:id": "/reports/:id",
+  "/api/login": "/login"
+} 

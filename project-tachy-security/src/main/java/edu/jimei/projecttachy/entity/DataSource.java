@@ -1,0 +1,36 @@
+package edu.jimei.projecttachy.entity;
+
+import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+import java.time.Instant;
+
+@Entity
+@Table(name = "data_sources")
+public class DataSource {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String name;
+
+    @Column(nullable = false)
+    private String type; // CSV, API, MySQL, etc.
+
+    @Column(nullable = false)
+    private String status; // Active, Inactive, Error
+
+    @CreationTimestamp
+    private Instant created;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+    public Instant getCreated() { return created; }
+    public void setCreated(Instant created) { this.created = created; }
+} 

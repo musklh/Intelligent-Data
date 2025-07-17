@@ -46,6 +46,6 @@ public class ReportController {
     @PostMapping("/{id}/refresh")
     @ResponseStatus(HttpStatus.ACCEPTED)
     public void refresh(@PathVariable Long id) {
-        // TODO: 实现刷新逻辑
+        reportTaskService.refreshReportTask(id);
     }
 } 

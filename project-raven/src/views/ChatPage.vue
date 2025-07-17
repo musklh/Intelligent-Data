@@ -387,6 +387,16 @@ const formatTableMessage = (content: string) => {
                 </svg>
               </button>
             </div>
+            <div class="mt-4">
+              <a @click="router.push('/dashboard')" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--primary-color)] hover:text-[var(--text-primary)] transition-colors duration-150 cursor-pointer">
+                  <span class="material-icons text-xl">dashboard</span>
+                  <span>Dashboard</span>
+              </a>
+              <a @click="router.push('/agents')" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--primary-color)] hover:text-[var(--text-primary)] transition-colors duration-150 cursor-pointer">
+                  <span class="material-icons text-xl">people</span>
+                  <span>Agent Management</span>
+              </a>
+            </div>
           </div>
           <div class="flex-grow overflow-y-auto">
             <nav class="py-2">

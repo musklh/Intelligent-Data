@@ -61,9 +61,9 @@ const fetchDataSourceOptions = async () => {
 
 const fetchReportOptions = async () => {
     const response = await fetch('/api/reports')
-    reportOptions.value = (await response.json()).map((item: { id: number; reportName: string; status: string }) => ({
+    reportOptions.value = (await response.json()).map((item: { id: number; name: string; status: string }) => ({
         value: item.id,
-        label: `${item.reportName} - ${item.status}`
+        label: `${item.name} - ${item.status}`
     }))
 }
 
@@ -311,8 +311,7 @@ const formatMessage = (content: string) => {
     return html;
   } catch (error) {
     console.error('Markdown parsing error:', error);
-    // 如果解析失败，回退到简单的换行处理
-    return content.replace(/\n/g, '<br>');
+    // 如果解析失败，回退到简单的换行处理status
   }
 }
 

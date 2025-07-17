@@ -9,13 +9,18 @@ import edu.jimei.projecttachy.repository.MessageRepository;
 import edu.jimei.projecttachy.repository.DataSourceRepository;
 import edu.jimei.projecttachy.repository.ReportTaskRepository;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.SystemPromptTemplate;
+import org.springframework.ai.document.Document;
+import org.springframework.ai.vectorstore.SearchRequest;
+import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import jakarta.persistence.EntityNotFoundException;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -27,6 +32,7 @@ public class ChatService {
     private final AgentRepository agentRepository;
     private final DataSourceRepository dataSourceRepository;
     private final ReportTaskRepository reportTaskRepository;
+    private final VectorStore vectorStore;
 
 
     public ChatService(ChatClient.Builder chatClientBuilder,
@@ -34,13 +40,15 @@ public class ChatService {
                        MessageRepository messageRepository,
                        AgentRepository agentRepository,
                        DataSourceRepository dataSourceRepository,
-                       ReportTaskRepository reportTaskRepository) {
+                       ReportTaskRepository reportTaskRepository,
+                       VectorStore vectorStore) {
         this.chatClient = chatClientBuilder.build();
         this.conversationRepository = conversationRepository;
         this.messageRepository = messageRepository;
         this.agentRepository = agentRepository;
         this.dataSourceRepository = dataSourceRepository;
         this.reportTaskRepository = reportTaskRepository;
+        this.vectorStore = vectorStore;
     }
 
     public List<Message> getMessagesForConversation(Long conversationId) {
@@ -53,56 +61,44 @@ public class ChatService {
 
     @Transactional
     public Message generateResponse(Long conversationId, String userContent, Long dataSourceId, Long reportId) {
-        // 1. Find the conversation.
+        // 1. Find or create the conversation
         Conversation conversation = conversationRepository.findById(conversationId)
                 .orElseGet(() -> createNewConversation(userContent));
 
-        // 2. Create and save the user's message
+        // 2. Save the user's message
         Message userMessage = new Message();
         userMessage.setConversation(conversation);
         userMessage.setSenderType(Message.SenderType.user);
         userMessage.setContent(userContent);
         messageRepository.save(userMessage);
 
-        // 3. Build the context string from data source or report
-        StringBuilder contextBuilder = new StringBuilder();
-        if (conversation.getAgent() != null && conversation.getAgent().getSystemPrompt() != null) {
-            contextBuilder.append(conversation.getAgent().getSystemPrompt());
-            contextBuilder.append("\n\n");
-        }
+        // 3. RAG: Retrieve relevant documents from the vector store
+        List<Document> similarDocuments = this.vectorStore.similaritySearch(
+                SearchRequest.query(userContent).withTopK(3)
+        );
+        String contextFromDocuments = similarDocuments.stream()
+                .map(Document::getContent)
+                .collect(Collectors.joining("\n---\n"));
 
-        if (dataSourceId != null) {
-            dataSourceRepository.findById(dataSourceId).ifPresent(dataSource -> {
-                contextBuilder.append("--- Data Source Context ---\n");
-                contextBuilder.append("Name: ").append(dataSource.getName()).append("\n");
-                contextBuilder.append("Type: ").append(dataSource.getType()).append("\n");
-                contextBuilder.append("Status: ").append(dataSource.getStatus()).append("\n");
-                contextBuilder.append("--- End Data Source Context ---\n\n");
-            });
-        }
-
-        if (reportId != null) {
-            reportTaskRepository.findById(reportId).ifPresent(report -> {
-                contextBuilder.append("--- Report Context ---\n");
-                contextBuilder.append("Report Name: ").append(report.getName()).append("\n");
-                contextBuilder.append("Status: ").append(report.getStatus()).append("\n");
-                contextBuilder.append("Content: ").append(report.getContent()).append("\n");
-                contextBuilder.append("--- End Report Context ---\n\n");
-            });
-        }
-
-
-        // 4. Build the prompt with context
-        ChatClient.ChatClientRequestSpec promptRequest = chatClient.prompt()
-                .user(userContent);
-
-        if (!contextBuilder.isEmpty()) {
-            promptRequest.system(contextBuilder.toString());
-        }
-
-
-        // 5. Call the AI model to get a response
-        String agentContent = promptRequest.call().content();
+        // 4. Build the system prompt
+        String systemPrompt = """
+                You are a helpful AI assistant.
+                Based on the context below, please answer the user's question.
+                If the context does not provide enough information, say that you don't know.
+                
+                Context:
+                {CONTEXT}
+                """;
+        
+        String finalSystemPrompt = systemPrompt.replace("{CONTEXT}", contextFromDocuments);
+        
+        // 5. Build the prompt with context and call the AI model
+        ChatResponse response = chatClient.prompt()
+                .system(finalSystemPrompt)
+                .user(userContent)
+                .call();
+        
+        String agentContent = response.getResult().getOutput().getContent();
 
         // 6. Create and save the agent's message
         Message agentMessage = new Message();

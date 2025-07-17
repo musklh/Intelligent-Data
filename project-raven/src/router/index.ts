@@ -34,7 +34,7 @@ const router = createRouter({
       component: ReportGenerationPage
     },
     {
-      path: '/settings',
+      path: '/account-settings',
       name: 'settings',
       component: AccountSettingsPage
     },

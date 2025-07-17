@@ -376,169 +376,172 @@ const formatTableMessage = (content: string) => {
       <div class="flex h-screen">
         <!-- 使用统一的侧边栏组件 -->
         <Sidebar />
-        
-        <!-- 左侧会话列表 -->
-        <aside class="w-80 bg-[var(--secondary-color)] border-r border-[var(--border-color)] flex flex-col">
-          <div class="p-6 border-b border-[var(--border-color)]">
-            <div class="flex items-center justify-between">
-              <h2 class="text-[var(--text-primary)] text-xl font-semibold">会话列表</h2>
-            </div>
-          </div>
-          <div class="flex-grow overflow-y-auto">
-            <nav class="py-2">
-              <a 
-                v-for="conversation in conversations" 
-                :key="conversation.id"
-                @click="switchConversation(conversation.id)"
-                :class="['flex items-center gap-3 px-6 py-3 hover:bg-[var(--primary-color)] transition-colors duration-150 cursor-pointer', conversation.active ? 'bg-[var(--primary-color)]' : '']"
-              >
-                <div class="flex items-center justify-center rounded-lg bg-white text-[var(--text-primary)] shrink-0 size-10 border border-[var(--border-color)]">
-                  <svg fill="currentColor" height="20px" viewBox="0 0 256 256" width="20px" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"></path>
-                  </svg>
-                </div>
-                <div class="flex-1">
-                  <p class="text-sm font-medium text-[var(--text-primary)] line-clamp-1">{{ conversation.title }}</p>
-                  <p class="text-xs text-[var(--text-secondary)] line-clamp-1">{{ conversation.date }}</p>
-                </div>
-              </a>
-            </nav>
-          </div>
-        </aside>
 
-        <!-- 主聊天区域 -->
-        <main class="flex-1 flex flex-col bg-white ml-72">
-          <header class="p-6 border-b border-[var(--border-color)]">
-            <h1 class="text-xl font-semibold text-[var(--text-primary)]">AI Agent Interaction</h1>
-          </header>
-          
-          <!-- 消息区域 -->
-          <div class="flex-grow p-6 space-y-6 overflow-y-auto">
-            <div v-for="message in messages" :key="message.id" :class="['flex items-start gap-3', message.type === 'user' ? 'max-w-xl ml-auto justify-end' : 'max-w-xl']">
-              <!-- Agent消息 -->
-              <template v-if="message.type === 'agent'">
-                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 border border-[var(--border-color)]" :style="`background-image: url('${message.avatar}');`"></div>
-                <div class="flex flex-col gap-1">
-                  <p class="text-xs text-[var(--text-secondary)]">Agent</p>
-                  <div 
-                    :class="[
-                      'text-sm font-normal leading-relaxed rounded-lg px-4 py-2.5 bg-[var(--secondary-color)] text-[var(--text-primary)]',
-                      message.isStreaming ? 'cursor-pointer hover:bg-opacity-80' : ''
-                    ]"
-                                         @click="message.isStreaming ? skipTyping(messages.findIndex(m => m.id === message.id)) : null"
-                    :title="message.isStreaming ? '点击跳过打字效果' : ''"
+        <!-- 内容区域容器，为固定侧边栏留出空间 -->
+        <div class="flex flex-1 ml-72">
+          <!-- 左侧会话列表 -->
+          <aside class="w-80 bg-[var(--secondary-color)] border-r border-[var(--border-color)] flex flex-col">
+            <div class="p-6 border-b border-[var(--border-color)]">
+              <div class="flex items-center justify-between">
+                <h2 class="text-[var(--text-primary)] text-xl font-semibold">会话列表</h2>
+              </div>
+            </div>
+            <div class="flex-grow overflow-y-auto">
+              <nav class="py-2">
+                <a
+                  v-for="conversation in conversations"
+                  :key="conversation.id"
+                  @click="switchConversation(conversation.id)"
+                  :class="['flex items-center gap-3 px-6 py-3 hover:bg-[var(--primary-color)] transition-colors duration-150 cursor-pointer', conversation.active ? 'bg-[var(--primary-color)]' : '']"
+                >
+                  <div class="flex items-center justify-center rounded-lg bg-white text-[var(--text-primary)] shrink-0 size-10 border border-[var(--border-color)]">
+                    <svg fill="currentColor" height="20px" viewBox="0 0 256 256" width="20px" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"></path>
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <p class="text-sm font-medium text-[var(--text-primary)] line-clamp-1">{{ conversation.title }}</p>
+                    <p class="text-xs text-[var(--text-secondary)] line-clamp-1">{{ conversation.date }}</p>
+                  </div>
+                </a>
+              </nav>
+            </div>
+          </aside>
+
+          <!-- 主聊天区域 -->
+          <main class="flex-1 flex flex-col bg-white">
+            <header class="p-6 border-b border-[var(--border-color)]">
+              <h1 class="text-xl font-semibold text-[var(--text-primary)]">AI 智能体交互</h1>
+            </header>
+
+            <!-- 消息区域 -->
+            <div class="flex-grow p-6 space-y-6 overflow-y-auto">
+              <div v-for="(message, index) in messages" :key="index" :class="['flex items-start gap-3', message.type === 'user' ? 'max-w-xl ml-auto justify-end' : 'max-w-xl']">
+                <!-- Agent消息 -->
+                <template v-if="message.type === 'agent'">
+                  <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 border border-[var(--border-color)]" :style="`background-image: url('${message.avatar}');`"></div>
+                  <div class="flex flex-col gap-1">
+                    <p class="text-xs text-[var(--text-secondary)]">智能体</p>
+                    <div
+                      :class="[
+                        'text-sm font-normal leading-relaxed rounded-lg px-4 py-2.5 bg-[var(--secondary-color)] text-[var(--text-primary)]',
+                        message.isStreaming ? 'cursor-pointer hover:bg-opacity-80' : ''
+                      ]"
+                      @click="message.isStreaming ? skipTyping(messages.findIndex(m => m.id === message.id)) : null"
+                      :title="message.isStreaming ? '点击跳过打字效果' : ''"
+                    >
+                      <!-- 表格消息特殊处理 -->
+                      <div v-if="message.isTable" class="overflow-x-auto">
+                        <div v-html="formatTableMessage(message.content)"></div>
+                      </div>
+                      <!-- 普通消息 -->
+                      <div v-else>
+                        <span v-html="formatMessage(message.content)"></span>
+                        <span v-if="message.isStreaming" class="streaming-cursor">|</span>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- 用户消息 -->
+                <template v-else>
+                  <div class="flex flex-col gap-1 items-end">
+                    <p class="text-xs text-[var(--text-secondary)]">用户</p>
+                    <div class="text-sm font-normal leading-relaxed rounded-lg px-4 py-2.5 bg-[var(--primary-color)] text-[var(--text-primary)]">{{ message.content }}</div>
+                  </div>
+                  <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 border border-[var(--border-color)]" :style="`background-image: url('${message.avatar}');`"></div>
+                </template>
+              </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="border-t border-[var(--border-color)] p-6 bg-white">
+              <div class="space-y-4">
+                <!-- 数据源选择 -->
+                <div class="relative select-wrapper">
+                  <label class="sr-only" for="context-selector">Context Selector</label>
+                  <select
+                    v-model="selectedDataSource"
+                    class="form-select appearance-none block w-full pl-3 pr-10 py-2.5 text-sm rounded-lg border border-[var(--border-color)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-[var(--primary-color)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]"
+                    id="context-selector"
                   >
-                    <!-- 表格消息特殊处理 -->
-                    <div v-if="message.isTable" class="overflow-x-auto">
-                      <div v-html="formatTableMessage(message.content)"></div>
-                    </div>
-                    <!-- 普通消息 -->
-                    <div v-else>
-                      <span v-html="formatMessage(message.content)"></span>
-                      <span v-if="message.isStreaming" class="streaming-cursor">|</span>
-                    </div>
-                  </div>
+                    <option value="">选择数据源 (可选)</option>
+                    <option v-for="option in dataSourceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                  </select>
                 </div>
-              </template>
-              
-              <!-- 用户消息 -->
-              <template v-else>
-                <div class="flex flex-col gap-1 items-end">
-                  <p class="text-xs text-[var(--text-secondary)]">User</p>
-                  <div class="text-sm font-normal leading-relaxed rounded-lg px-4 py-2.5 bg-[var(--primary-color)] text-[var(--text-primary)]">{{ message.content }}</div>
+
+                <!-- 报表选择 -->
+                <div class="relative select-wrapper">
+                  <label class="sr-only" for="report-selector">Report Selector</label>
+                  <select
+                          v-model="selectedReport"
+                          class="form-select appearance-none block w-full pl-3 pr-10 py-2.5 text-sm rounded-lg border border-[var(--border-color)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-[var(--primary-color)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]"
+                          id="report-selector"
+                  >
+                    <option value="">选择报表 (可选)</option>
+                    <option v-for="option in reportOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                  </select>
                 </div>
-                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 border border-[var(--border-color)]" :style="`background-image: url('${message.avatar}');`"></div>
-              </template>
-            </div>
-          </div>
 
-          <!-- 输入区域 -->
-          <div class="border-t border-[var(--border-color)] p-6 bg-white">
-            <div class="space-y-4">
-              <!-- 数据源选择 -->
-              <div class="relative select-wrapper">
-                <label class="sr-only" for="context-selector">Context Selector</label>
-                <select 
-                  v-model="selectedDataSource"
-                  class="form-select appearance-none block w-full pl-3 pr-10 py-2.5 text-sm rounded-lg border border-[var(--border-color)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-[var(--primary-color)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]" 
-                  id="context-selector"
-                >
-                  <option value="">Select Data Source (Optional)</option>
-                  <option v-for="option in dataSourceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-                </select>
+                <!-- 消息输入 -->
+                <div>
+                  <label class="sr-only" for="user-instructions">User Instructions</label>
+                  <textarea
+                    v-model="currentMessage"
+                    @keydown.enter.prevent="sendMessage"
+                    class="form-textarea block w-full text-sm rounded-lg border border-[var(--border-color)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-[var(--primary-color)] resize-none text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] p-3"
+                    id="user-instructions"
+                    placeholder="在此输入您的指令..."
+                    rows="3"
+                  ></textarea>
+                </div>
+
+                <!-- 发送按钮 -->
+                <div class="flex justify-end">
+                  <button
+                    @click="sendMessage"
+                    class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold rounded-lg bg-[var(--primary-color)] text-[var(--text-primary)] hover:bg-opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--primary-color)] transition-colors duration-150"
+                    type="button"
+                  >
+                    发送
+                    <svg class="ml-2" fill="currentColor" height="16" viewBox="0 0 256 256" width="16" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M224.39,129.61l-80,80A8,8,0,0,1,128,200V136H40a8,8,0,0,1,0-16h88V56a8,8,0,0,1,16.39-5.61l80,80A8,8,0,0,1,224.39,129.61Z"></path>
+                    </svg>
+                  </button>
+                </div>
               </div>
 
-              <!-- 报表选择 -->
-              <div class="relative select-wrapper">
-                <label class="sr-only" for="report-selector">Report Selector</label>
-                <select
-                        v-model="selectedReport"
-                        class="form-select appearance-none block w-full pl-3 pr-10 py-2.5 text-sm rounded-lg border border-[var(--border-color)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-[var(--primary-color)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]"
-                        id="report-selector"
-                >
-                  <option value="">Select Report (Optional)</option>
-                  <option v-for="option in reportOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-                </select>
-              </div>
-
-              <!-- 消息输入 -->
-              <div>
-                <label class="sr-only" for="user-instructions">User Instructions</label>
-                <textarea 
-                  v-model="currentMessage"
-                  @keydown.enter.prevent="sendMessage"
-                  class="form-textarea block w-full text-sm rounded-lg border border-[var(--border-color)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-[var(--primary-color)] resize-none text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] p-3" 
-                  id="user-instructions" 
-                  placeholder="Enter your instructions here..." 
-                  rows="3"
-                ></textarea>
-              </div>
-
-              <!-- 发送按钮 -->
-              <div class="flex justify-end">
-                <button 
-                  @click="sendMessage"
-                  class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold rounded-lg bg-[var(--primary-color)] text-[var(--text-primary)] hover:bg-opacity-80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--primary-color)] transition-colors duration-150" 
-                  type="button"
-                >
-                  Send
-                  <svg class="ml-2" fill="currentColor" height="16" viewBox="0 0 256 256" width="16" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M224.39,129.61l-80,80A8,8,0,0,1,128,200V136H40a8,8,0,0,1,0-16h88V56a8,8,0,0,1,16.39-5.61l80,80A8,8,0,0,1,224.39,129.61Z"></path>
+              <!-- 高级设置 - Agent选择器 -->
+              <details class="mt-4 group">
+                <summary class="flex items-center justify-between cursor-pointer py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                  高级设置 (可选): 智能体选择器
+                  <svg class="group-open:rotate-180 transition-transform duration-200" fill="currentColor" height="16" viewBox="0 0 256 256" width="16" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,48,88H208a8,8,0,0,1,5.66,13.66Z"></path>
                   </svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- 高级设置 - Agent选择器 -->
-            <details class="mt-4 group">
-              <summary class="flex items-center justify-between cursor-pointer py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
-                Optional: Advanced Settings (Agent Selector)
-                <svg class="group-open:rotate-180 transition-transform duration-200" fill="currentColor" height="16" viewBox="0 0 256 256" width="16" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,48,88H208a8,8,0,0,1,5.66,13.66Z"></path>
-                </svg>
-              </summary>
-              <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div 
-                  v-for="agent in agentOptions" 
-                  :key="agent.id"
-                  @click="selectAgent(agent.id)"
-                  :class="['border border-[var(--border-color)] rounded-lg p-4 hover:shadow-lg transition-shadow duration-200 cursor-pointer', agent.selected ? 'ring-2 ring-[var(--primary-color)] shadow-lg' : '']"
-                >
-                  <div class="flex items-start gap-3">
-                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-16 shrink-0 border border-[var(--border-color)]" :style="`background-image: url('${agent.avatar}');`"></div>
-                    <div class="flex-1">
-                      <h4 class="text-sm font-semibold text-[var(--text-primary)]">{{ agent.name }}</h4>
-                      <p class="text-xs text-[var(--text-secondary)] mt-1">{{ agent.description }}</p>
-                      <p class="text-xs text-[var(--text-secondary)] mt-2">
-                        <span class="font-medium text-[var(--text-primary)]">Compatible:</span> {{ agent.compatible }}
-                      </p>
+                </summary>
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div
+                    v-for="agent in agentOptions"
+                    :key="agent.id"
+                    @click="selectAgent(agent.id)"
+                    :class="['border border-[var(--border-color)] rounded-lg p-4 hover:shadow-lg transition-shadow duration-200 cursor-pointer', agent.selected ? 'ring-2 ring-[var(--primary-color)] shadow-lg' : '']"
+                  >
+                    <div class="flex items-start gap-3">
+                      <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-16 shrink-0 border border-[var(--border-color)]" :style="`background-image: url('${agent.avatarUrl}');`"></div>
+                      <div class="flex-1">
+                        <h4 class="text-sm font-semibold text-[var(--text-primary)]">{{ agent.name }}</h4>
+                        <p class="text-xs text-[var(--text-secondary)] mt-1">{{ agent.description }}</p>
+                        <p class="text-xs text-[var(--text-secondary)] mt-2">
+                          <span class="font-medium text-[var(--text-primary)]">兼容:</span> {{ agent.compatibleSources }}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </details>
-          </div>
-        </main>
+              </details>
+            </div>
+          </main>
+        </div>
       </div>
     </div>
   </div>

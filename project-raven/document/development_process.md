@@ -19,4 +19,19 @@
   - `refreshReportTask` 方法已实现，包含获取数据源、调用AI、更新报表的完整逻辑。
   - `DataSourceRepository` 已补充 `findByName` 方法。
   - `ReportController` 的 `refresh` 端点已连接到新的 Service 方法。
-  - **Commit**: `feat(report): implement refresh report logic` 
+  - **Commit**: `feat(report): implement refresh report logic`
+
+### 2025-07-17: 实现前端报表列表与刷新
+
+- **今日计划**:
+  1.  重构 `ReportGenerationPage.vue`，将其从一个创建页面改造为报表任务的管理列表。
+  2.  实现从 `/api/reports` 动态获取和展示报表数据。
+  3.  为每个报表任务添加功能完备的“刷新”按钮，并提供即时的 UI 反馈。
+  4.  提交前端的修改。
+
+- **完成情况**:
+  - `ReportGenerationPage.vue` 已重构为报表任务列表页。
+  - `fetchReports` 方法已实现，支持加载和错误状态。
+  - `refreshReport` 方法已实现，支持乐观更新 UI (立即显示"Processing") 和定时拉取最新状态。
+  - 添加了 `getStatusClass` 方法，为不同状态提供不同的颜色样式。
+  - **Commit**: `feat(report): implement report task list and refresh functionality` 

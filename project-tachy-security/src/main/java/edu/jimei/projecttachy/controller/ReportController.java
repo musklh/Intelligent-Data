@@ -27,6 +27,11 @@ public class ReportController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ReportTask create(@RequestBody ReportTask task) {
+        // The 'dataSource' field in ReportTask is just a string name for now.
+        // This will be used by the refresh/generation logic to find the actual DataSource entity.
+        if (task.getDataSource() == null || task.getDataSource().isEmpty()) {
+            throw new IllegalArgumentException("Data source name must be provided to create a report.");
+        }
         task.setStatus("Pending");
         return reportTaskService.save(task);
     }

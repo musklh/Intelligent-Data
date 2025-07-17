@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, reactive } from 'vue'
 import { useRouter } from 'vue-router'
+import Sidebar from '../components/Sidebar.vue'
 
 type Agent = {
   id: number;
@@ -72,7 +73,13 @@ const createAgent = () => {
 
 <template>
   <div class="agent-management-page bg-[var(--secondary-color)] min-h-screen">
-    <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <div class="flex h-full grow">
+      <!-- 使用统一的侧边栏组件 -->
+      <Sidebar />
+      
+      <!-- 主内容区域 -->
+      <main class="ml-72 flex-1 p-8">
+        <div class="max-w-7xl mx-auto">
       
       <!-- 页面头部 -->
       <header class="flex items-center justify-between mb-8">
@@ -111,8 +118,8 @@ const createAgent = () => {
             <button @click="deleteAgent(agent.id)" class="px-3 py-1 text-xs font-medium text-red-600 bg-red-50 rounded-md border border-red-200 hover:bg-red-100 transition-colors">Delete</button>
           </div>
         </div>
+        </div>
       </main>
-      
     </div>
   </div>
 </template>

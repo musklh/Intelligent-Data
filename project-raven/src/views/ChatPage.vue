@@ -120,7 +120,8 @@ const sendMessage = async () => {
       },
       body: JSON.stringify({ 
         content: userMessage.content,
-        dataSource: selectedDataSource.value
+        dataSourceId: selectedDataSource.value || null,
+        reportId: selectedReport.value || null
       })
     });
 

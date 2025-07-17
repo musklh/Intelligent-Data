@@ -1,9 +1,12 @@
 package edu.jimei.projecttachy.controller;
 
 import edu.jimei.projecttachy.entity.DataSource;
+import edu.jimei.projecttachy.entity.User;
+import edu.jimei.projecttachy.repository.UserRepository;
 import edu.jimei.projecttachy.service.DataSourceService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,6 +16,8 @@ import java.util.List;
 public class DataSourceController {
     @Autowired
     private DataSourceService dataSourceService;
+    @Autowired
+    private UserRepository userRepository;
 
     @GetMapping
     public List<DataSource> getAll() {
@@ -22,6 +27,10 @@ public class DataSourceController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public DataSource create(@RequestBody DataSource ds) {
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = userRepository.findByName(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        ds.setUser(user);
         ds.setStatus("Inactive"); // 新建默认状态
         return dataSourceService.save(ds);
     }

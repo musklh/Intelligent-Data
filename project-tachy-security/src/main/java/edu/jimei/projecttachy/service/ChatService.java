@@ -66,7 +66,7 @@ public class ChatService {
                 contextBuilder.append("--- Data Source Context ---\n");
                 contextBuilder.append("Name: ").append(dataSource.getName()).append("\n");
                 contextBuilder.append("Type: ").append(dataSource.getType()).append("\n");
-                contextBuilder.append("Details: ").append(dataSource.getDetails()).append("\n");
+                contextBuilder.append("Status: ").append(dataSource.getStatus()).append("\n");
                 contextBuilder.append("--- End Data Source Context ---\n\n");
             });
         }

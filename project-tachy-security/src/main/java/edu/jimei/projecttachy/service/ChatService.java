@@ -74,7 +74,7 @@ public class ChatService {
         if (reportId != null) {
             reportTaskRepository.findById(reportId).ifPresent(report -> {
                 contextBuilder.append("--- Report Context ---\n");
-                contextBuilder.append("Report Name: ").append(report.getReportName()).append("\n");
+                contextBuilder.append("Report Name: ").append(report.getName()).append("\n");
                 contextBuilder.append("Status: ").append(report.getStatus()).append("\n");
                 contextBuilder.append("Content: ").append(report.getContent()).append("\n");
                 contextBuilder.append("--- End Report Context ---\n\n");

@@ -203,6 +203,10 @@ const handleLogout = () => {
               <span class="material-icons">smart_toy</span>
               <span class="text-sm font-medium">Chat Agent</span>
             </a>
+            <a @click="router.push('/agents')" class="flex items-center gap-3 rounded-lg px-4 py-3 text-[var(--text-secondary)] transition-colors hover:bg-slate-100 hover:text-[var(--text-primary)] cursor-pointer">
+              <span class="material-icons">people</span>
+              <span class="text-sm font-medium">Agent Management</span>
+            </a>
             <a @click="router.push('/account-settings')" class="flex items-center gap-3 rounded-lg px-4 py-3 text-[var(--text-secondary)] transition-colors hover:bg-slate-100 hover:text-[var(--text-primary)] cursor-pointer">
               <span class="material-icons">settings</span>
               <span class="text-sm font-medium">Account Settings</span>

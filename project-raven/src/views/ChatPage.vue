@@ -25,6 +25,10 @@ const messages = ref<any[]>([])
 // 数据源选项
 const dataSourceOptions = ref<any[]>([])
 
+// 报表选项
+const reportOptions = ref<any[]>([])
+const selectedReport = ref('')
+
 // Agent选项
 const agentOptions = ref<any[]>([])
 
@@ -49,7 +53,18 @@ const fetchMessages = async (conversationId: number) => {
 
 const fetchDataSourceOptions = async () => {
   const response = await fetch('/api/datasources')
-  dataSourceOptions.value = await response.json()
+  dataSourceOptions.value = (await response.json()).map((item: { id: number; name: string }) => ({
+      value: item.id,
+      label: item.name
+  }))
+}
+
+const fetchReportOptions = async () => {
+    const response = await fetch('/api/reports')
+    reportOptions.value = (await response.json()).map((item: { id: number; reportName: string; status: string }) => ({
+        value: item.id,
+        label: `${item.reportName} - ${item.status}`
+    }))
 }
 
 const fetchAgentOptions = async () => {
@@ -234,6 +249,7 @@ const selectAgent = async (id: number) => {
 onMounted(async () => {
   await fetchConversations();
   await fetchDataSourceOptions();
+  await fetchReportOptions();
   await fetchAgentOptions();
 });
 
@@ -451,7 +467,21 @@ const formatTableMessage = (content: string) => {
                   class="form-select appearance-none block w-full pl-3 pr-10 py-2.5 text-sm rounded-lg border border-[var(--border-color)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-[var(--primary-color)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]" 
                   id="context-selector"
                 >
+                  <option value="">Select Data Source (Optional)</option>
                   <option v-for="option in dataSourceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                </select>
+              </div>
+
+              <!-- 报表选择 -->
+              <div class="relative select-wrapper">
+                <label class="sr-only" for="report-selector">Report Selector</label>
+                <select
+                        v-model="selectedReport"
+                        class="form-select appearance-none block w-full pl-3 pr-10 py-2.5 text-sm rounded-lg border border-[var(--border-color)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-[var(--primary-color)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]"
+                        id="report-selector"
+                >
+                  <option value="">Select Report (Optional)</option>
+                  <option v-for="option in reportOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
                 </select>
               </div>
 

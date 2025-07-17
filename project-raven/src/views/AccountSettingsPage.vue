@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import Sidebar from '../components/Sidebar.vue'
 
 const router = useRouter()
 
@@ -119,62 +120,15 @@ const savePrivacySettings = async () => {
   }
 }
 
-// 导航
-const goToDashboard = () => {
-  router.push('/dashboard')
-}
 
-const goToChat = () => {
-  router.push('/chat')
-}
-
-// 注销
-const handleLogout = () => {
-  router.push('/')
-}
 </script>
 
 <template>
   <div class="account-settings-page bg-slate-50">
     <div class="relative flex size-full min-h-screen flex-col group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
       <div class="flex h-full grow">
-        <!-- 侧边栏 -->
-        <div class="fixed top-0 left-0 flex h-screen w-72 flex-col border-r border-[var(--border-color)] bg-white p-6 shadow-sm">
-          <div class="flex items-center gap-3 mb-8">
-            <svg class="h-8 w-8 text-[var(--primary-color)]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.355a15.097 15.097 0 01-4.5 0m4.5 0V21m0-2.252a12.06 12.06 0 003.75 0m0 0V21m0-2.252c0-2.841-1.12-5.464-2.951-7.401S12.283 3 9.75 3M5.25 7.525c1.28.92 2.934 1.5 4.5 1.5s3.22-.58 4.5-1.5m0 0V3M5.25 3v4.525M3 12.75l3 1.75m15-1.75l-3 1.75M3 16.5l3 1.75m15-1.75l-3 1.75M9.75 21a3.75 3.75 0 110-7.5 3.75 3.75 0 010 7.5zm0-11.25a3.75 3.75 0 110-7.5 3.75 3.75 0 010 7.5z" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-            <h1 class="text-xl font-semibold text-[var(--text-primary)]">Data Insights</h1>
-          </div>
-          <nav class="flex flex-col gap-2">
-            <a @click="goToDashboard" class="flex items-center gap-3 rounded-lg px-4 py-3 text-[var(--text-secondary)] transition-colors hover:bg-slate-100 hover:text-[var(--text-primary)] cursor-pointer">
-              <span class="material-icons">dashboard</span>
-              <span class="text-sm font-medium">Dashboard</span>
-            </a>
-            <a @click="goToChat" class="flex items-center gap-3 rounded-lg px-4 py-3 text-[var(--text-secondary)] transition-colors hover:bg-slate-100 hover:text-[var(--text-primary)] cursor-pointer">
-              <span class="material-icons">smart_toy</span>
-              <span class="text-sm font-medium">Chat Agent</span>
-            </a>
-            <a @click="router.push('/agents')" class="flex items-center gap-3 rounded-lg px-4 py-3 text-[var(--text-secondary)] transition-colors hover:bg-slate-100 hover:text-[var(--text-primary)] cursor-pointer">
-              <span class="material-icons">people</span>
-              <span class="text-sm font-medium">Agent Management</span>
-            </a>
-            <a class="flex items-center gap-3 rounded-lg bg-[var(--secondary-color)] px-4 py-3 text-[var(--primary-color)] transition-colors hover:bg-slate-200" href="#">
-              <span class="material-icons">settings</span>
-              <span class="text-sm font-medium">Account Settings</span>
-            </a>
-          </nav>
-          <div class="mt-auto flex items-center gap-3 rounded-lg border border-[var(--border-color)] p-3">
-            <img alt="User Avatar" class="h-10 w-10 rounded-full" :src="userProfile.avatar"/>
-            <div>
-              <p class="text-sm font-medium text-[var(--text-primary)]">{{ userProfile.name }}</p>
-              <p class="text-xs text-[var(--text-secondary)]">{{ userProfile.email }}</p>
-            </div>
-            <button @click="handleLogout" class="ml-auto text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
-              <span class="material-icons text-xl">logout</span>
-            </button>
-          </div>
-        </div>
+        <!-- 使用统一的侧边栏组件 -->
+        <Sidebar />
 
         <!-- 主内容区域 -->
         <main class="ml-72 flex-1 p-8">

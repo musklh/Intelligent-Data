@@ -46,11 +46,4 @@ const router = createRouter({
   ]
 })
 
-// 路由守卫 - 设置页面标题
-router.beforeEach((to) => {
-  if (to.meta?.title) {
-    document.title = to.meta.title as string
-  }
-})
-
 export default router

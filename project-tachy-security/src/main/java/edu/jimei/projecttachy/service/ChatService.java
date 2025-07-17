@@ -76,7 +76,7 @@ public class ChatService {
         List<Document> similarDocuments = this.vectorStore.similaritySearch(userContent);
         
         String contextFromDocuments = similarDocuments.stream()
-                .map(doc -> doc.getContent())
+                .map(doc -> doc.getPageContent())
                 .collect(Collectors.joining("\n---\n"));
 
         // 4. Build the system prompt

@@ -6,6 +6,8 @@ import edu.jimei.projecttachy.entity.Message;
 import edu.jimei.projecttachy.repository.AgentRepository;
 import edu.jimei.projecttachy.repository.ConversationRepository;
 import edu.jimei.projecttachy.repository.MessageRepository;
+import edu.jimei.projecttachy.repository.DataSourceRepository;
+import edu.jimei.projecttachy.repository.ReportTaskRepository;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.SystemPromptTemplate;
@@ -21,16 +23,26 @@ public class ChatService {
     private final ConversationRepository conversationRepository;
     private final MessageRepository messageRepository;
     private final AgentRepository agentRepository;
+    private final DataSourceRepository dataSourceRepository;
+    private final ReportTaskRepository reportTaskRepository;
 
-    public ChatService(ChatClient.Builder chatClientBuilder, ConversationRepository conversationRepository, MessageRepository messageRepository, AgentRepository agentRepository) {
+
+    public ChatService(ChatClient.Builder chatClientBuilder,
+                       ConversationRepository conversationRepository,
+                       MessageRepository messageRepository,
+                       AgentRepository agentRepository,
+                       DataSourceRepository dataSourceRepository,
+                       ReportTaskRepository reportTaskRepository) {
         this.chatClient = chatClientBuilder.build();
         this.conversationRepository = conversationRepository;
         this.messageRepository = messageRepository;
         this.agentRepository = agentRepository;
+        this.dataSourceRepository = dataSourceRepository;
+        this.reportTaskRepository = reportTaskRepository;
     }
 
     @Transactional
-    public Message generateResponse(Long conversationId, String userContent) {
+    public Message generateResponse(Long conversationId, String userContent, Long dataSourceId, Long reportId) {
         // 1. Find the conversation.
         Conversation conversation = conversationRepository.findById(conversationId)
                 .orElseGet(() -> createNewConversation(userContent));
@@ -42,18 +54,47 @@ public class ChatService {
         userMessage.setContent(userContent);
         messageRepository.save(userMessage);
 
-        // 3. Build the prompt, including system prompt if an agent is selected
+        // 3. Build the context string from data source or report
+        StringBuilder contextBuilder = new StringBuilder();
+        if (conversation.getAgent() != null && conversation.getAgent().getSystemPrompt() != null) {
+            contextBuilder.append(conversation.getAgent().getSystemPrompt());
+            contextBuilder.append("\n\n");
+        }
+
+        if (dataSourceId != null) {
+            dataSourceRepository.findById(dataSourceId).ifPresent(dataSource -> {
+                contextBuilder.append("--- Data Source Context ---\n");
+                contextBuilder.append("Name: ").append(dataSource.getName()).append("\n");
+                contextBuilder.append("Type: ").append(dataSource.getType()).append("\n");
+                contextBuilder.append("Details: ").append(dataSource.getDetails()).append("\n");
+                contextBuilder.append("--- End Data Source Context ---\n\n");
+            });
+        }
+
+        if (reportId != null) {
+            reportTaskRepository.findById(reportId).ifPresent(report -> {
+                contextBuilder.append("--- Report Context ---\n");
+                contextBuilder.append("Report Name: ").append(report.getReportName()).append("\n");
+                contextBuilder.append("Status: ").append(report.getStatus()).append("\n");
+                contextBuilder.append("Content: ").append(report.getContent()).append("\n");
+                contextBuilder.append("--- End Report Context ---\n\n");
+            });
+        }
+
+
+        // 4. Build the prompt with context
         ChatClient.ChatClientRequestSpec promptRequest = chatClient.prompt()
                 .user(userContent);
 
-        if (conversation.getAgent() != null && conversation.getAgent().getSystemPrompt() != null) {
-            promptRequest.system(conversation.getAgent().getSystemPrompt());
+        if (!contextBuilder.isEmpty()) {
+            promptRequest.system(contextBuilder.toString());
         }
 
-        // 4. Call the AI model to get a response
+
+        // 5. Call the AI model to get a response
         String agentContent = promptRequest.call().content();
 
-        // 5. Create and save the agent's message
+        // 6. Create and save the agent's message
         Message agentMessage = new Message();
         agentMessage.setConversation(conversation);
         agentMessage.setSenderType(Message.SenderType.agent);

@@ -10,7 +10,7 @@ import java.util.List;
 
 //-TODO: Replace with actual DTOs
 record ConversationDto(long id, String title, String date) {}
-record PostMessageRequest(String content, String dataSource) {}
+record PostMessageRequest(String content, Long dataSourceId, Long reportId) {}
 record AgentSelectionRequest(long agentId) {}
 
 @RestController
@@ -25,7 +25,12 @@ public class ConversationController {
 
     @PostMapping("/{conversationId}/messages")
     public MessageDto postMessage(@PathVariable Long conversationId, @RequestBody PostMessageRequest request) {
-        Message agentMessage = chatService.generateResponse(conversationId, request.content());
+        Message agentMessage = chatService.generateResponse(
+                conversationId,
+                request.content(),
+                request.dataSourceId(),
+                request.reportId()
+        );
         return MessageDto.fromEntity(agentMessage);
     }
 

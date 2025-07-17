@@ -32,7 +32,7 @@ const fetchDashboardData = async () => {
   try {
     const [statsRes, dataSourcesRes, reportsRes] = await Promise.all([
       fetch('/api/stats'),
-      fetch('/api/dashboard/datasources'),
+      fetch('/api/datasources'),
       fetch('/api/reports')
     ]);
 
@@ -75,7 +75,7 @@ const saveDataSource = async () => {
   }
   
   const isEditing = activeDataSource.id !== undefined;
-  const url = isEditing ? `/api/dashboard/datasources/${activeDataSource.id}` : '/api/dashboard/datasources';
+  const url = isEditing ? `/api/datasources/${activeDataSource.id}` : '/api/datasources';
   const method = isEditing ? 'PUT' : 'POST';
 
   const body: any = { ...activeDataSource };
@@ -108,7 +108,7 @@ const saveDataSource = async () => {
 const deleteDataSource = async (id: number) => {
   if (window.confirm('Are you sure you want to delete this data source?')) {
     try {
-      const response = await fetch(`/api/dashboard/datasources/${id}`, { method: 'DELETE' });
+      const response = await fetch(`/api/datasources/${id}`, { method: 'DELETE' });
       if (!response.ok) {
         throw new Error('Failed to delete data source');
       }

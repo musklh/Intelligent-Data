@@ -47,6 +47,10 @@ public class ChatService {
         return messageRepository.findByConversationId(conversationId);
     }
 
+    public List<Conversation> getConversationsForUser(Long userId) {
+        return conversationRepository.findByUserId(userId);
+    }
+
     @Transactional
     public Message generateResponse(Long conversationId, String userContent, Long dataSourceId, Long reportId) {
         // 1. Find the conversation.

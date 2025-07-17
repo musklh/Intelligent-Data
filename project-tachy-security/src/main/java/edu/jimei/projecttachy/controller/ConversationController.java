@@ -39,11 +39,12 @@ public class ConversationController {
 
     @GetMapping
     public List<ConversationDto> getConversations() {
-        // TODO: Implement logic to fetch conversations for the current user
-        return List.of(
-                new ConversationDto(1, "Analyze sales data", "2024-01-20"),
-                new ConversationDto(2, "Customer feedback analysis", "2024-01-19")
-        );
+        // In a real app, user ID would come from the security context
+        Long currentUserId = 1L; // Placeholder for actual user ID
+        return chatService.getConversationsForUser(currentUserId)
+                .stream()
+                .map(c -> new ConversationDto(c.getId(), c.getTitle(), c.getCreatedAt().toString()))
+                .toList();
     }
 
     @GetMapping("/{conversationId}/messages")

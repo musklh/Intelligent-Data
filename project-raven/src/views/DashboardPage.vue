@@ -3,6 +3,7 @@ import { ref, onMounted, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { marked } from 'marked'
 import type { DashboardStat, DataSource, ReportTask } from '../types'
+import Sidebar from '../components/Sidebar.vue'
 
 const router = useRouter()
 
@@ -171,67 +172,20 @@ const closeReportModal = () => {
     activeReport.value = null;
 }
 
-// 导航
-const goToChat = () => {
-  router.push('/chat')
-}
 
-// 注销
-const handleLogout = () => {
-  router.push('/')
-}
 </script>
 
 <template>
   <div class="dashboard-page bg-slate-50">
     <div class="relative flex size-full min-h-screen flex-col group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
       <div class="flex h-full grow">
-        <!-- 侧边栏 -->
-        <div class="fixed top-0 left-0 flex h-screen w-72 flex-col border-r border-[var(--border-color)] bg-white p-6 shadow-sm">
-          <div class="flex items-center gap-3 mb-8">
-            <svg class="h-8 w-8 text-[var(--primary-color)]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.355a15.097 15.097 0 01-4.5 0m4.5 0V21m0-2.252a12.06 12.06 0 003.75 0m0 0V21m0-2.252c0-2.841-1.12-5.464-2.951-7.401S12.283 3 9.75 3M5.25 7.525c1.28.92 2.934 1.5 4.5 1.5s3.22-.58 4.5-1.5m0 0V3M5.25 3v4.525M3 12.75l3 1.75m15-1.75l-3 1.75M3 16.5l3 1.75m15-1.75l-3 1.75M9.75 21a3.75 3.75 0 110-7.5 3.75 3.75 0 010 7.5zm0-11.25a3.75 3.75 0 110-7.5 3.75 3.75 0 010 7.5z" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-            <h1 class="text-xl font-semibold text-[var(--text-primary)]">Data Insights</h1>
-          </div>
-          <nav class="flex flex-col gap-2">
-            <a class="flex items-center gap-3 rounded-lg bg-[var(--secondary-color)] px-4 py-3 text-[var(--primary-color)] transition-colors hover:bg-slate-200" href="#">
-              <span class="material-icons">dashboard</span>
-              <span class="text-sm font-medium">Dashboard</span>
-            </a>
-            <a @click="goToChat" class="flex items-center gap-3 rounded-lg px-4 py-3 text-[var(--text-secondary)] transition-colors hover:bg-slate-100 hover:text-[var(--text-primary)] cursor-pointer">
-              <span class="material-icons">smart_toy</span>
-              <span class="text-sm font-medium">聊天助手</span>
-            </a>
-            <a @click="router.push('/screen')" class="flex items-center gap-3 rounded-lg px-4 py-3 text-[var(--text-secondary)] transition-colors hover:bg-slate-100 hover:text-[var(--text-primary)] cursor-pointer">
-              <span class="material-icons">bar_chart</span>
-              <span class="text-sm font-medium">数据大屏</span>
-            </a>
-            <a @click="router.push('/agents')" class="flex items-center gap-3 rounded-lg px-4 py-3 text-[var(--text-secondary)] transition-colors hover:bg-slate-100 hover:text-[var(--text-primary)] cursor-pointer">
-              <span class="material-icons">people</span>
-              <span class="text-sm font-medium">Agent Management</span>
-            </a>
-            <a @click="router.push('/account-settings')" class="flex items-center gap-3 rounded-lg px-4 py-3 text-[var(--text-secondary)] transition-colors hover:bg-slate-100 hover:text-[var(--text-primary)] cursor-pointer">
-              <span class="material-icons">settings</span>
-              <span class="text-sm font-medium">Account Settings</span>
-            </a>
-          </nav>
-          <div class="mt-auto flex items-center gap-3 rounded-lg border border-[var(--border-color)] p-3">
-            <img alt="User Avatar" class="h-10 w-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOcd2PQneGnvjzSPZcFlioYtm5dSWX4GKtZCJSnkhKjIdOEyRZbgeyr6hCor0kAnAHO4C__XW7gn-7pp8Ih2HbVik8J_ZFXF6--GcSZBTr89sJc1UiCkayAZiQrRSFs2wtRxGRPpi104ZBnewuaRpmx_-15O9Z99gn6xZ-mtJhXkWsUDPEDOomj66SFFtqCNNWe1vHQVu4Ed0JnEU71vRWc9Fy0cCE19aLTp9gJkM_pDZE7RRFygaG2S1y8CWf6UP4Dps0W0uIPvic"/>
-            <div>
-              <p class="text-sm font-medium text-[var(--text-primary)]">Olivia Martin</p>
-              <p class="text-xs text-[var(--text-secondary)]">olivia.martin@example.com</p>
-            </div>
-            <button @click="handleLogout" class="ml-auto text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
-              <span class="material-icons text-xl">logout</span>
-            </button>
-          </div>
-        </div>
+        <!-- 使用统一的侧边栏组件 -->
+        <Sidebar />
 
         <!-- 主内容区域 -->
         <main class="ml-72 flex-1 p-8">
           <header class="mb-8">
-            <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)]">Dashboard</h2>
+            <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)]">仪表盘</h2>
           </header>
 
           <!-- 统计卡片 -->
@@ -245,21 +199,21 @@ const handleLogout = () => {
           <!-- 数据源管理 -->
           <section class="mb-8">
             <div class="flex items-center justify-between mb-4">
-              <h3 class="text-2xl font-semibold text-[var(--text-primary)]">My Data Sources</h3>
+              <h3 class="text-2xl font-semibold text-[var(--text-primary)]">我的数据源</h3>
               <button @click="openAddModal" class="flex items-center gap-2 rounded-lg bg-[var(--primary-color)] px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
                 <span class="material-icons text-lg">add</span>
-                Add Data Source
+                添加数据源
               </button>
             </div>
             <div class="overflow-x-auto rounded-lg border border-[var(--border-color)] bg-white shadow-sm">
               <table class="min-w-full divide-y divide-[var(--border-color)]">
                 <thead class="bg-slate-50">
                   <tr>
-                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">Name</th>
-                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">Type</th>
-                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">Status</th>
-                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">Created</th>
-                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">Actions</th>
+                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">名称</th>
+                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">类型</th>
+                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">状态</th>
+                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">创建时间</th>
+                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">操作</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[var(--border-color)] bg-white">
@@ -278,8 +232,8 @@ const handleLogout = () => {
                     </td>
                     <td class="whitespace-nowrap px-6 py-4 text-sm text-[var(--text-secondary)]">{{ source.created }}</td>
                     <td class="whitespace-nowrap px-6 py-4 text-sm font-medium">
-                      <a @click="openEditModal(source)" class="text-[var(--primary-color)] hover:text-indigo-800 mr-3 cursor-pointer">Edit</a>
-                      <a @click="deleteDataSource(source.id)" class="text-red-600 hover:text-red-800 cursor-pointer">Delete</a>
+                      <a @click="openEditModal(source)" class="text-[var(--primary-color)] hover:text-indigo-800 mr-3 cursor-pointer">编辑</a>
+                      <a @click="deleteDataSource(source.id)" class="text-red-600 hover:text-red-800 cursor-pointer">删除</a>
                     </td>
                   </tr>
                 </tbody>
@@ -289,17 +243,17 @@ const handleLogout = () => {
 
           <!-- 报告任务管理 -->
           <section>
-            <h3 class="text-2xl font-semibold text-[var(--text-primary)] mb-4">Recent Report Tasks</h3>
+            <h3 class="text-2xl font-semibold text-[var(--text-primary)] mb-4">近期报表任务</h3>
             <div class="overflow-x-auto rounded-lg border border-[var(--border-color)] bg-white shadow-sm">
               <table class="min-w-full divide-y divide-[var(--border-color)]">
                 <thead class="bg-slate-50">
                   <tr>
-                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">Report Name</th>
-                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">Data Source</th>
-                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">Created</th>
-                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">Duration</th>
-                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">Status</th>
-                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">Actions</th>
+                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">报表名称</th>
+                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">数据源</th>
+                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">创建时间</th>
+                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">耗时</th>
+                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">状态</th>
+                    <th class="px-6 py-3.5 text-left text-sm font-semibold text-[var(--text-primary)]" scope="col">操作</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[var(--border-color)] bg-white">
@@ -314,9 +268,9 @@ const handleLogout = () => {
                       </span>
                     </td>
                     <td class="whitespace-nowrap px-6 py-4 text-sm font-medium flex items-center gap-2">
-                      <button @click="viewReport(task.id)" class="text-indigo-600 hover:text-indigo-800" title="View Report"><span class="material-icons text-base">visibility</span></button>
-                      <button @click="downloadReport(task)" class="text-green-600 hover:text-green-800" title="Download Report"><span class="material-icons text-base">download</span></button>
-                      <button @click="refreshReport(task.id)" class="text-blue-600 hover:text-blue-800" title="Refresh Report"><span class="material-icons text-base">refresh</span></button>
+                      <button @click="viewReport(task.id)" class="text-indigo-600 hover:text-indigo-800" title="查看报告"><span class="material-icons text-base">visibility</span></button>
+                      <button @click="downloadReport(task)" class="text-green-600 hover:text-green-800" title="下载报告"><span class="material-icons text-base">download</span></button>
+                      <button @click="refreshReport(task.id)" class="text-blue-600 hover:text-blue-800" title="刷新报告"><span class="material-icons text-base">refresh</span></button>
                     </td>
                   </tr>
                 </tbody>
@@ -330,16 +284,16 @@ const handleLogout = () => {
     <!-- 数据源模态框 -->
     <div v-if="isDataSourceModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 transition-opacity">
       <div class="relative w-full max-w-lg rounded-xl border border-slate-200 bg-white p-8 shadow-lg">
-        <h3 class="text-xl font-semibold text-slate-800 mb-6">{{ activeDataSource.id ? 'Edit' : 'Add' }} Data Source</h3>
+        <h3 class="text-xl font-semibold text-slate-800 mb-6">{{ activeDataSource.id ? '编辑数据源' : '添加数据源' }}</h3>
         
         <form @submit.prevent="saveDataSource" class="space-y-4">
           <div>
-            <label class="block text-sm font-medium text-slate-600 mb-1" for="source-name">Name</label>
-            <input v-model="activeDataSource.name" id="source-name" type="text" class="block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2.5" placeholder="e.g., Q1 Sales Data">
+            <label class="block text-sm font-medium text-slate-600 mb-1" for="source-name">名称</label>
+            <input v-model="activeDataSource.name" id="source-name" type="text" class="block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2.5" placeholder="例如：Q1 销售数据">
           </div>
           
           <div>
-            <label class="block text-sm font-medium text-slate-600 mb-1" for="source-type">Type</label>
+            <label class="block text-sm font-medium text-slate-600 mb-1" for="source-type">类型</label>
             <select v-model="activeDataSource.type" id="source-type" class="block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2.5">
               <option>CSV</option>
               <option>PostgreSQL</option>
@@ -358,8 +312,8 @@ const handleLogout = () => {
           <div v-if="dataSourceModalError" class="text-sm text-red-600">{{ dataSourceModalError }}</div>
           
           <div class="flex justify-end gap-4 pt-4">
-            <button @click="closeDataSourceModal" type="button" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Cancel</button>
-            <button type="submit" class="rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Save</button>
+            <button @click="closeDataSourceModal" type="button" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">取消</button>
+            <button type="submit" class="rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">保存</button>
           </div>
         </form>
       </div>
@@ -380,7 +334,7 @@ const handleLogout = () => {
              <div class="flex justify-end p-4 bg-slate-50 border-t border-slate-200 rounded-b-xl">
                 <button @click="activeReport && downloadReport(activeReport)" class="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
                     <span class="material-icons text-base">download</span>
-                    Download Report
+                    下载报告
                 </button>
             </div>
         </div>

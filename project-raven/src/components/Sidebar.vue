@@ -45,7 +45,7 @@
         ]"
       >
         <span class="material-icons">smart_toy</span>
-        <span class="text-sm font-medium">聊天助手</span>
+        <span class="text-sm font-medium">智能助手</span>
       </a>
       
       <a 

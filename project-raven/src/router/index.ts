@@ -5,6 +5,7 @@ import ChatPage from '../views/ChatPage.vue'
 import ReportGenerationPage from '../views/ReportGenerationPage.vue'
 import AccountSettingsPage from '../views/AccountSettingsPage.vue'
 import AgentManagementPage from '../views/AgentManagementPage.vue'
+import DataScreenPage from '../views/DataScreenPage.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -42,6 +43,11 @@ const router = createRouter({
       path: '/agents',
       name: 'agents',
       component: AgentManagementPage
+    },
+    {
+      path: '/screen',
+      name: 'DataScreen',
+      component: DataScreenPage
     }
   ]
 })

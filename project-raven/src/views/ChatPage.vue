@@ -392,9 +392,13 @@ const formatTableMessage = (content: string) => {
                   <span class="material-icons text-xl">dashboard</span>
                   <span>Dashboard</span>
               </a>
+              <a @click="router.push('/reports')" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--primary-color)] hover:text-[var(--text-primary)] transition-colors duration-150 cursor-pointer">
+                  <span class="material-icons text-xl">description</span>
+                  <span>报表生成</span>
+              </a>
               <a @click="router.push('/agents')" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--primary-color)] hover:text-[var(--text-primary)] transition-colors duration-150 cursor-pointer">
                   <span class="material-icons text-xl">people</span>
-                  <span>Agent Management</span>
+                  <span>智能体管理</span>
               </a>
             </div>
           </div>

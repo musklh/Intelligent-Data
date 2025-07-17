@@ -14,7 +14,7 @@ const reportTasks = ref<ReportTask[]>([])
 // 数据源模态框
 const isDataSourceModalOpen = ref(false)
 const dataSourceModalError = ref('')
-const initialDataSource: Partial<DataSource> = { id: undefined, name: '', type: 'CSV', status: 'Active' };
+const initialDataSource: Partial<DataSource> = { id: undefined, name: '', type: 'CSV', status: '活跃' };
 let activeDataSource = reactive({ ...initialDataSource });
 
 // 报告模态框
@@ -70,7 +70,7 @@ const closeDataSourceModal = () => {
 // CRUD 操作
 const saveDataSource = async () => {
   if (!activeDataSource.name?.trim()) {
-    dataSourceModalError.value = 'Data source name is required.';
+    dataSourceModalError.value = '数据源名称是必填项。';
     return;
   }
   
@@ -82,7 +82,7 @@ const saveDataSource = async () => {
   if (!isEditing) {
     body.typeIcon = body.type === 'CSV' ? 'description' : (body.type === 'API' ? 'api' : 'storage');
     body.iconColor = body.type === 'CSV' ? 'text-green-500' : (body.type === 'API' ? 'text-purple-500' : 'text-blue-500');
-    body.statusColor = body.status === 'Active' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
+    body.statusColor = body.status === '活跃' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
   }
 
   try {
@@ -100,12 +100,12 @@ const saveDataSource = async () => {
     closeDataSourceModal();
   } catch (error) {
     console.error(error);
-    dataSourceModalError.value = 'An error occurred while saving.';
+    dataSourceModalError.value = '保存时发生错误。';
   }
 };
 
 const deleteDataSource = async (id: number) => {
-  if (window.confirm('Are you sure you want to delete this data source?')) {
+  if (window.confirm('您确定要删除此数据源吗？')) {
     try {
       const response = await fetch(`/api/datasources/${id}`, { method: 'DELETE' });
       if (!response.ok) {
@@ -114,7 +114,7 @@ const deleteDataSource = async (id: number) => {
       await fetchDashboardData(); // 重新加载数据
     } catch (error) {
       console.error(error);
-      alert('Failed to delete data source.');
+      alert('删除数据源失败。');
     }
   }
 }
@@ -128,7 +128,7 @@ const viewReport = async (id: number) => {
     isReportModalOpen.value = true;
   } catch (error) {
     console.error(error);
-    alert('Could not load report details.');
+    alert('无法加载报告详情。');
   }
 }
 
@@ -152,7 +152,7 @@ const refreshReport = async (id: number) => {
     // Optimistically update the UI
     const task = reportTasks.value.find((t: ReportTask) => t.id === id);
     if (task) {
-      task.status = 'Processing';
+      task.status = '处理中';
     }
 
     // Poll for completion
@@ -162,7 +162,7 @@ const refreshReport = async (id: number) => {
 
   } catch (error) {
     console.error(error);
-    alert('Failed to refresh report.');
+    alert('刷新报告失败。');
   }
 }
 
@@ -201,7 +201,11 @@ const handleLogout = () => {
             </a>
             <a @click="goToChat" class="flex items-center gap-3 rounded-lg px-4 py-3 text-[var(--text-secondary)] transition-colors hover:bg-slate-100 hover:text-[var(--text-primary)] cursor-pointer">
               <span class="material-icons">smart_toy</span>
-              <span class="text-sm font-medium">Chat Agent</span>
+              <span class="text-sm font-medium">聊天助手</span>
+            </a>
+            <a @click="router.push('/screen')" class="flex items-center gap-3 rounded-lg px-4 py-3 text-[var(--text-secondary)] transition-colors hover:bg-slate-100 hover:text-[var(--text-primary)] cursor-pointer">
+              <span class="material-icons">bar_chart</span>
+              <span class="text-sm font-medium">数据大屏</span>
             </a>
             <a @click="router.push('/agents')" class="flex items-center gap-3 rounded-lg px-4 py-3 text-[var(--text-secondary)] transition-colors hover:bg-slate-100 hover:text-[var(--text-primary)] cursor-pointer">
               <span class="material-icons">people</span>
@@ -266,7 +270,7 @@ const handleLogout = () => {
                     </td>
                     <td class="whitespace-nowrap px-6 py-4">
                       <span :class="['inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium', source.statusColor]">
-                        <svg class="-ml-0.5 mr-1.5 h-2 w-2" :class="source.status === 'Active' ? 'text-green-400' : 'text-red-400'" fill="currentColor" viewBox="0 0 8 8">
+                        <svg class="-ml-0.5 mr-1.5 h-2 w-2" :class="source.status === '活跃' ? 'text-green-400' : 'text-red-400'" fill="currentColor" viewBox="0 0 8 8">
                           <circle cx="4" cy="4" r="3"></circle>
                         </svg>
                         {{ source.status }}
@@ -305,7 +309,7 @@ const handleLogout = () => {
                     <td class="whitespace-nowrap px-6 py-4 text-sm text-[var(--text-secondary)]">{{ task.created }}</td>
                     <td class="whitespace-nowrap px-6 py-4 text-sm text-[var(--text-secondary)]">N/A</td>
                     <td class="whitespace-nowrap px-6 py-4">
-                      <span :class="['inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium', task.status === 'Completed' ? 'bg-green-100 text-green-800' : (task.status === 'Processing' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800')]">
+                      <span :class="['inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium', task.status === '已完成' ? 'bg-green-100 text-green-800' : (task.status === '处理中' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800')]">
                         {{ task.status }}
                       </span>
                     </td>
@@ -344,10 +348,10 @@ const handleLogout = () => {
           </div>
 
            <div>
-            <label class="block text-sm font-medium text-slate-600 mb-1" for="source-status">Status</label>
+            <label class="block text-sm font-medium text-slate-600 mb-1" for="source-status">状态</label>
             <select v-model="activeDataSource.status" id="source-status" class="block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2.5">
-              <option>Active</option>
-              <option>Inactive</option>
+              <option>活跃</option>
+              <option>停用</option>
             </select>
           </div>
 

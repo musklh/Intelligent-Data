@@ -25,7 +25,7 @@ export interface DataSource {
   type: 'CSV' | 'PostgreSQL' | 'API' | 'MySQL' | 'MongoDB'
   typeIcon: string
   iconColor: string
-  status: 'Active' | 'Inactive' | 'Error'
+  status: '活跃' | '停用' | '错误'
   statusColor: string
   created: string
   description?: string
@@ -38,7 +38,7 @@ export interface ReportTask {
   dataSource: string
   created: string
   duration: string
-  status: 'Completed' | 'Processing' | 'Pending' | 'Failed'
+  status: '已完成' | '处理中' | '失败'
   statusColor: string
   content?: string
 }

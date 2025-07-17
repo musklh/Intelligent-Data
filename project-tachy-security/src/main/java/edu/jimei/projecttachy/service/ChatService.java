@@ -6,22 +6,12 @@ import edu.jimei.projecttachy.entity.Message;
 import edu.jimei.projecttachy.repository.AgentRepository;
 import edu.jimei.projecttachy.repository.ConversationRepository;
 import edu.jimei.projecttachy.repository.MessageRepository;
-import edu.jimei.projecttachy.repository.DataSourceRepository;
-import edu.jimei.projecttachy.repository.ReportTaskRepository;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.model.ChatResponse;
-import org.springframework.ai.chat.prompt.Prompt;
-import org.springframework.ai.chat.prompt.SystemPromptTemplate;
-import org.springframework.ai.document.Document;
-import org.springframework.ai.vectorstore.SearchRequest;
-import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import jakarta.persistence.EntityNotFoundException;
 
 import java.util.List;
-import java.util.stream.Collectors;
-
 
 @Service
 public class ChatService {
@@ -30,25 +20,15 @@ public class ChatService {
     private final ConversationRepository conversationRepository;
     private final MessageRepository messageRepository;
     private final AgentRepository agentRepository;
-    private final DataSourceRepository dataSourceRepository;
-    private final ReportTaskRepository reportTaskRepository;
-    private final VectorStore vectorStore;
-
 
     public ChatService(ChatClient.Builder chatClientBuilder,
                        ConversationRepository conversationRepository,
                        MessageRepository messageRepository,
-                       AgentRepository agentRepository,
-                       DataSourceRepository dataSourceRepository,
-                       ReportTaskRepository reportTaskRepository,
-                       VectorStore vectorStore) {
+                       AgentRepository agentRepository) {
         this.chatClient = chatClientBuilder.build();
         this.conversationRepository = conversationRepository;
         this.messageRepository = messageRepository;
         this.agentRepository = agentRepository;
-        this.dataSourceRepository = dataSourceRepository;
-        this.reportTaskRepository = reportTaskRepository;
-        this.vectorStore = vectorStore;
     }
 
     public List<Message> getMessagesForConversation(Long conversationId) {
@@ -72,37 +52,17 @@ public class ChatService {
         userMessage.setContent(userContent);
         messageRepository.save(userMessage);
 
-        // 3. RAG: Retrieve relevant documents from the vector store
-        List<Document> similarDocuments = this.vectorStore.similaritySearch(userContent);
-        
-        String contextFromDocuments = similarDocuments.stream()
-                .map(doc -> doc.getPageContent())
-                .collect(Collectors.joining("\n---\n"));
-
-        // 4. Build the system prompt
-        String systemPrompt = """
-                You are a helpful AI assistant.
-                Based on the context below, please answer the user's question.
-                If the context does not provide enough information, say that you don't know.
-                
-                Context:
-                {CONTEXT}
-                """;
-        
-        String finalSystemPrompt = systemPrompt.replace("{CONTEXT}", contextFromDocuments);
-        
-        // 5. Build the prompt with context and call the AI model
+        // 3. Call the AI model to get a response
         String agentContent = chatClient.prompt()
-                .system(finalSystemPrompt)
                 .user(userContent)
                 .call()
                 .content();
 
-        // 6. Create and save the agent's message
+        // 4. Create and save the agent's message
         Message agentMessage = new Message();
         agentMessage.setConversation(conversation);
         agentMessage.setSenderType(Message.SenderType.agent);
-        agentMessage.setContent(agentContent);
+        agentMessage.setContent(agentContent + " (RAG is temporarily disabled due to DB issue)");
         return messageRepository.save(agentMessage);
     }
 

@@ -124,6 +124,14 @@ public class ChatService {
         conversationRepository.save(conversation);
     }
 
+    @Transactional
+    public Conversation createNewConversationForUser(Long userId, String title) {
+        Conversation newConversation = new Conversation();
+        newConversation.setUserId(userId);
+        newConversation.setTitle(title);
+        return conversationRepository.save(newConversation);
+    }
+
     private Conversation createNewConversation(String userContent) {
         Conversation newConversation = new Conversation();
         // In a real app, user ID would come from the security context

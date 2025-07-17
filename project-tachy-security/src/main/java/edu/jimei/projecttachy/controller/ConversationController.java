@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import edu.jimei.projecttachy.entity.Conversation;
 
 //-TODO: Replace with actual DTOs
 record ConversationDto(long id, String title, String date) {}
@@ -32,6 +33,15 @@ public class ConversationController {
                 request.reportId()
         );
         return MessageDto.fromEntity(agentMessage);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ConversationDto createConversation() {
+        // In a real app, user ID would come from the security context
+        Long currentUserId = 1L; // Placeholder
+        Conversation conversation = chatService.createNewConversationForUser(currentUserId, "新聊天");
+        return new ConversationDto(conversation.getId(), conversation.getTitle(), conversation.getCreatedAt().toString());
     }
 
 

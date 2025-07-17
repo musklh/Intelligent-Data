@@ -39,18 +39,35 @@ const activeConversationId = ref<number | null>(null);
 const typingTimeouts = ref<Map<number, number>>(new Map());
 
 const fetchConversations = async () => {
-  const response = await fetch('/api/conversations')
-  conversations.value = await response.json()
-  if (conversations.value.length > 0) {
-    const activeConv = conversations.value.find(c => c.active) || conversations.value[0];
-    await switchConversation(activeConv.id);
+  try {
+    const response = await fetch('/api/conversations');
+    if (!response.ok) throw new Error('Failed to fetch conversations');
+    const data = await response.json();
+    conversations.value = data.map((c: any) => ({ ...c, active: false }));
+    // 如果有会话列表，默认激活第一个
+    if (conversations.value.length > 0) {
+      await switchConversation(conversations.value[0].id);
+    } else {
+      // 如果没有历史会话，则开始一个新会话
+      newConversation();
+    }
+  } catch (error) {
+    console.error('Error fetching conversations:', error);
+    // 出错时也开始一个新会话
+    newConversation();
   }
-}
+};
 
 const fetchMessages = async (conversationId: number) => {
-  const response = await fetch(`/api/conversations/${conversationId}/messages`)
-  messages.value = await response.json()
-}
+  try {
+    const response = await fetch(`/api/conversations/${conversationId}/messages`);
+    if (!response.ok) throw new Error('Failed to fetch messages');
+    messages.value = await response.json();
+  } catch (error) {
+    console.error(`Error fetching messages for conversation ${conversationId}:`, error);
+    messages.value = []; // 获取失败时清空消息
+  }
+};
 
 const fetchDataSourceOptions = async () => {
   const response = await fetch('/api/datasources')
@@ -71,6 +88,20 @@ const fetchReportOptions = async () => {
 const fetchAgentOptions = async () => {
   const response = await fetch('/api/agents')
   agentOptions.value = await response.json()
+}
+
+// 新建一个会话
+const newConversation = () => {
+  activeConversationId.value = null; // null ID 表示是新会话
+  messages.value = [
+    {
+      id: 0,
+      senderType: 'agent',
+      content: '你好！有什么可以帮助你的吗？选择一个数据源或报表开始分析吧。',
+      // ... other default properties
+    }
+  ];
+  conversations.value.forEach(conv => conv.active = false);
 }
 
 // 切换会话
@@ -248,11 +279,11 @@ const selectAgent = async (id: number) => {
   // });
 }
 
-onMounted(async () => {
-  await fetchConversations();
-  await fetchDataSourceOptions();
-  await fetchReportOptions();
-  await fetchAgentOptions();
+onMounted(() => {
+  fetchConversations();
+  fetchDataSourceOptions();
+  fetchReportOptions();
+  fetchAgentOptions();
 });
 
 

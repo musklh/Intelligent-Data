@@ -1,36 +1,10 @@
 <template>
   <div class="flex h-screen bg-gray-900 text-white">
-    <!-- Sidebar -->
-    <div class="w-64 bg-gray-800 shadow-md">
-       <div class="p-6">
-        <h1 class="text-2xl font-bold">Project Raven</h1>
-      </div>
-      <nav class="mt-10">
-        <a href="/dashboard" class="flex items-center px-6 py-2 mt-4 text-gray-400 hover:bg-gray-700 hover:text-white">
-          <span class="material-icons">dashboard</span>
-          <span class="mx-3">仪表盘</span>
-        </a>
-        <a href="/chat" class="flex items-center px-6 py-2 mt-4 text-gray-400 hover:bg-gray-700 hover:text-white">
-          <span class="material-icons">smart_toy</span>
-          <span class="mx-3">聊天</span>
-        </a>
-        <a href="/reports" class="flex items-center px-6 py-2 mt-4 text-gray-400 hover:bg-gray-700 hover:text-white">
-          <span class="material-icons">description</span>
-          <span class="mx-3">报表生成</span>
-        </a>
-        <a href="/agents" class="flex items-center px-6 py-2 mt-4 text-gray-400 hover:bg-gray-700 hover:text-white">
-          <span class="material-icons">people</span>
-          <span class="mx-3">智能体管理</span>
-        </a>
-        <a href="/settings" class="flex items-center px-6 py-2 mt-4 text-gray-400 hover:bg-gray-700 hover:text-white">
-         <span class="material-icons">settings</span>
-          <span class="mx-3">账户设置</span>
-        </a>
-      </nav>
-    </div>
+    <!-- 使用统一的侧边栏组件 -->
+    <Sidebar />
 
     <!-- Main content -->
-    <div class="flex-1 p-6 overflow-auto">
+    <div class="ml-72 flex-1 p-6 overflow-auto">
       <header class="flex justify-between items-center mb-6">
         <h2 class="text-3xl font-bold">智能数据处理平台数据大屏</h2>
         <div class="text-lg font-medium">{{ currentTime }}</div>
@@ -49,6 +23,7 @@ import { GridStack } from 'gridstack';
 import ChartWidget from '../components/ChartWidget.vue';
 import StatWidget from '../components/StatWidget.vue';
 import type { EChartsOption } from 'echarts';
+import Sidebar from '../components/Sidebar.vue';
 
 type WidgetType = 'chart' | 'stat';
 

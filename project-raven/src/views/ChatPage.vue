@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { marked } from 'marked'
+import Sidebar from '../components/Sidebar.vue'
 
 const router = useRouter()
 
@@ -254,10 +255,7 @@ onMounted(async () => {
   await fetchAgentOptions();
 });
 
-// 返回Dashboard
-const goToDashboard = () => {
-  router.push('/dashboard')
-}
+
 
 // 格式化支持Markdown的消息
 const formatMessage = (content: string) => {
@@ -376,30 +374,14 @@ const formatTableMessage = (content: string) => {
   <div class="chat-page bg-white text-[var(--text-primary)]">
     <div class="relative flex size-full min-h-screen flex-col group/design-root overflow-x-hidden" style="--select-button-svg: url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724px%27 height=%2724px%27 fill=%27rgb(106,118,129)%27 viewBox=%270 0 256 256%27%3e%3cpath d=%27M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z%27%3e%3c/path%3e%3c/svg%3e');">
       <div class="flex h-screen">
+        <!-- 使用统一的侧边栏组件 -->
+        <Sidebar />
+        
         <!-- 左侧会话列表 -->
         <aside class="w-80 bg-[var(--secondary-color)] border-r border-[var(--border-color)] flex flex-col">
           <div class="p-6 border-b border-[var(--border-color)]">
             <div class="flex items-center justify-between">
-              <h2 class="text-[var(--text-primary)] text-xl font-semibold">Conversations</h2>
-              <button @click="goToDashboard" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-                </svg>
-              </button>
-            </div>
-            <div class="mt-4">
-              <a @click="router.push('/dashboard')" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--primary-color)] hover:text-[var(--text-primary)] transition-colors duration-150 cursor-pointer">
-                  <span class="material-icons text-xl">dashboard</span>
-                  <span>Dashboard</span>
-              </a>
-              <a @click="router.push('/reports')" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--primary-color)] hover:text-[var(--text-primary)] transition-colors duration-150 cursor-pointer">
-                  <span class="material-icons text-xl">description</span>
-                  <span>报表生成</span>
-              </a>
-              <a @click="router.push('/agents')" class="flex items-center gap-3 px-4 py-3 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--primary-color)] hover:text-[var(--text-primary)] transition-colors duration-150 cursor-pointer">
-                  <span class="material-icons text-xl">people</span>
-                  <span>智能体管理</span>
-              </a>
+              <h2 class="text-[var(--text-primary)] text-xl font-semibold">会话列表</h2>
             </div>
           </div>
           <div class="flex-grow overflow-y-auto">
@@ -425,7 +407,7 @@ const formatTableMessage = (content: string) => {
         </aside>
 
         <!-- 主聊天区域 -->
-        <main class="flex-1 flex flex-col bg-white">
+        <main class="flex-1 flex flex-col bg-white ml-72">
           <header class="p-6 border-b border-[var(--border-color)]">
             <h1 class="text-xl font-semibold text-[var(--text-primary)]">AI Agent Interaction</h1>
           </header>

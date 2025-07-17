@@ -1,27 +1,35 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 
-const router = useRouter()
+type Agent = {
+  id: number;
+  name: string;
+  description: string;
+  avatarUrl: string;
+  compatibleSources: string;
+};
 
-// 示例Agent数据，后续将从API获取
-const agents = ref([
-  { id: 1, name: 'Data Analyst Pro', description: 'Specializes in analyzing sales data and customer behavior.', avatarUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=2080&auto=format&fit=crop', compatibleSources: 'CSV, SQL' },
-  { id: 2, name: 'Marketing Guru', description: 'Expert in market trend analysis and campaign reporting.', avatarUrl: 'https://images.unsplash.com/photo-1533738363-b7f9aef128ce?q=80&w=2235&auto=format&fit=crop', compatibleSources: 'API, Google Analytics' },
-  { id: 3, name: 'Financial Advisor', description: 'Provides insights on financial reports and forecasts.', avatarUrl: 'https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?q=80&w=2250&auto=format&fit=crop', compatibleSources: 'CSV, Excel' },
-]);
+const router = useRouter()
+const agents = ref<Agent[]>([]);
+const isModalOpen = ref(false);
+const modalTitle = ref('');
+
+const initialAgent: Agent = { id: 0, name: '', description: '', avatarUrl: '', compatibleSources: '' };
+let activeAgent = reactive<Agent>({ ...initialAgent });
+
 
 const fetchAgents = async () => {
-  // try {
-  //   const response = await fetch('/api/agents');
-  //   if (!response.ok) {
-  //     throw new Error('Network response was not ok');
-  //   }
-  //   agents.value = await response.json();
-  // } catch (error) {
-  //   console.error("Failed to fetch agents:", error);
-  //   // 你可以在这里添加一些用户友好的错误提示
-  // }
+  try {
+    const response = await fetch('/api/agents');
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+    agents.value = await response.json();
+  } catch (error) {
+    console.error("Failed to fetch agents:", error);
+    // 在这里可以添加一些用户友好的错误提示, e.g., using a toast notification library
+  }
 };
 
 onMounted(fetchAgents);
@@ -35,10 +43,24 @@ const editAgent = (id: number) => {
   console.log(`Editing agent ${id}`);
 };
 
-const deleteAgent = (id: number) => {
-  // TODO: 实现删除逻辑，调用API并处理UI更新
-  console.log(`Deleting agent ${id}`);
-  agents.value = agents.value.filter(agent => agent.id !== id);
+const deleteAgent = async (id: number) => {
+  if (!window.confirm('Are you sure you want to delete this agent? This action cannot be undone.')) {
+    return;
+  }
+
+  try {
+    const response = await fetch(`/api/agents/${id}`, { method: 'DELETE' });
+    if (!response.ok) {
+      // 如果后端返回错误信息，可以尝试解析并显示
+      const errorData = await response.json().catch(() => ({ message: 'Failed to delete agent.' }));
+      throw new Error(errorData.message);
+    }
+    // 从UI中移除
+    agents.value = agents.value.filter(agent => agent.id !== id);
+  } catch (error) {
+    console.error("Deletion failed:", error);
+    alert(`Error: ${error}`);
+  }
 };
 
 const createAgent = () => {

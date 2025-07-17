@@ -73,11 +73,10 @@ public class ChatService {
         messageRepository.save(userMessage);
 
         // 3. RAG: Retrieve relevant documents from the vector store
-        List<Document> similarDocuments = this.vectorStore.similaritySearch(
-                SearchRequest.query(userContent).withTopK(3)
-        );
+        List<Document> similarDocuments = this.vectorStore.similaritySearch(userContent);
+        
         String contextFromDocuments = similarDocuments.stream()
-                .map(Document::getContent)
+                .map(doc -> doc.getContent())
                 .collect(Collectors.joining("\n---\n"));
 
         // 4. Build the system prompt
@@ -93,12 +92,11 @@ public class ChatService {
         String finalSystemPrompt = systemPrompt.replace("{CONTEXT}", contextFromDocuments);
         
         // 5. Build the prompt with context and call the AI model
-        ChatResponse response = chatClient.prompt()
+        String agentContent = chatClient.prompt()
                 .system(finalSystemPrompt)
                 .user(userContent)
-                .call();
-        
-        String agentContent = response.getResult().getOutput().getContent();
+                .call()
+                .content();
 
         // 6. Create and save the agent's message
         Message agentMessage = new Message();

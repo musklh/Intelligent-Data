@@ -1,0 +1,1 @@
+ALTER TABLE data_sources ADD COLUMN location VARCHAR(1024); 

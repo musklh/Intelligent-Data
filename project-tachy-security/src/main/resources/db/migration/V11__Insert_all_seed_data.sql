@@ -26,6 +26,7 @@ ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, description = EXCLUDED.desc
 -- Insert a sample data source for the default user
 INSERT INTO data_sources (id, user_id, name, type, status, description) VALUES
 (1, 1, 'Q1 Sales Data', 'CSV', 'Active', 'First quarter sales data for 2024.')
+
 ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, status = EXCLUDED.status;
 
 -- Insert a sample conversation

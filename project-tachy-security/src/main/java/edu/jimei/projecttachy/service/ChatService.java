@@ -15,6 +15,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import jakarta.persistence.EntityNotFoundException;
 
+import java.util.List;
+
 
 @Service
 public class ChatService {
@@ -39,6 +41,10 @@ public class ChatService {
         this.agentRepository = agentRepository;
         this.dataSourceRepository = dataSourceRepository;
         this.reportTaskRepository = reportTaskRepository;
+    }
+
+    public List<Message> getMessagesForConversation(Long conversationId) {
+        return messageRepository.findByConversationId(conversationId);
     }
 
     @Transactional

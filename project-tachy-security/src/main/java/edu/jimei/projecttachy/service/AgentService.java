@@ -4,8 +4,11 @@ import edu.jimei.projecttachy.controller.dto.AgentDto;
 import edu.jimei.projecttachy.entity.Agent;
 import edu.jimei.projecttachy.repository.AgentRepository;
 import org.springframework.stereotype.Service;
+import jakarta.persistence.EntityNotFoundException;
+
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -23,6 +26,39 @@ public class AgentService {
                 .collect(Collectors.toList());
     }
 
+    public Optional<AgentDto> findAgentById(Long id) {
+        return agentRepository.findById(id)
+                .map(this::convertToDto);
+    }
+
+    public AgentDto createAgent(AgentDto agentDto) {
+        Agent agent = convertToEntity(agentDto);
+        Agent savedAgent = agentRepository.save(agent);
+        return convertToDto(savedAgent);
+    }
+
+    public AgentDto updateAgent(Long id, AgentDto agentDto) {
+        Agent existingAgent = agentRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Agent not found with id: " + id));
+
+        // Update fields from DTO
+        existingAgent.setName(agentDto.name());
+        existingAgent.setDescription(agentDto.description());
+        existingAgent.setAvatarUrl(agentDto.avatarUrl());
+        existingAgent.setCompatibleSources(agentDto.compatibleSources());
+        // systemPrompt is not in AgentDto, handle separately if needed.
+
+        Agent updatedAgent = agentRepository.save(existingAgent);
+        return convertToDto(updatedAgent);
+    }
+
+    public void deleteAgent(Long id) {
+        if (!agentRepository.existsById(id)) {
+            throw new EntityNotFoundException("Agent not found with id: " + id);
+        }
+        agentRepository.deleteById(id);
+    }
+
     private AgentDto convertToDto(Agent agent) {
         return new AgentDto(
                 agent.getId(),
@@ -31,5 +67,14 @@ public class AgentService {
                 agent.getAvatarUrl(),
                 agent.getCompatibleSources()
         );
+    }
+
+    private Agent convertToEntity(AgentDto agentDto) {
+        Agent agent = new Agent();
+        agent.setName(agentDto.name());
+        agent.setDescription(agentDto.description());
+        agent.setAvatarUrl(agentDto.avatarUrl());
+        agent.setCompatibleSources(agentDto.compatibleSources());
+        return agent;
     }
 } 

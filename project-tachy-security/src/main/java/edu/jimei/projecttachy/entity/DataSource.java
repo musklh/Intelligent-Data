@@ -26,9 +26,6 @@ public class DataSource {
     @Column(nullable = false)
     private String status; // Active, Inactive, Error
 
-    // @Column
-    // private String location; // URL or file path for the data source
-
     @CreationTimestamp
     private Instant created;
 
@@ -42,8 +39,6 @@ public class DataSource {
     public void setType(String type) { this.type = type; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
-    // public String getLocation() { return location; }
-    // public void setLocation(String location) { this.location = location; }
     public Instant getCreated() { return created; }
     public void setCreated(Instant created) { this.created = created; }
 } 

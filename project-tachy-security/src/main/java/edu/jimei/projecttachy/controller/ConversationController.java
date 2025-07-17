@@ -7,7 +7,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import edu.jimei.projecttachy.entity.Conversation;
 
 //-TODO: Replace with actual DTOs
 record ConversationDto(long id, String title, String date) {}
@@ -35,34 +34,24 @@ public class ConversationController {
         return MessageDto.fromEntity(agentMessage);
     }
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public ConversationDto createConversation() {
-        // In a real app, user ID would come from the security context
-        Long currentUserId = 1L; // Placeholder
-        Conversation conversation = chatService.createNewConversationForUser(currentUserId, "新聊天");
-        return new ConversationDto(conversation.getId(), conversation.getTitle(), conversation.getCreatedAt().toString());
-    }
-
 
     // --- The following endpoints are still using mock data ---
 
     @GetMapping
     public List<ConversationDto> getConversations() {
-        // In a real app, user ID would come from the security context
-        Long currentUserId = 1L; // Placeholder for actual user ID
-        return chatService.getConversationsForUser(currentUserId)
-                .stream()
-                .map(c -> new ConversationDto(c.getId(), c.getTitle(), c.getCreatedAt().toString()))
-                .toList();
+        // TODO: Implement logic to fetch conversations for the current user
+        return List.of(
+                new ConversationDto(1, "Analyze sales data", "2024-01-20"),
+                new ConversationDto(2, "Customer feedback analysis", "2024-01-19")
+        );
     }
 
     @GetMapping("/{conversationId}/messages")
     public List<MessageDto> getMessages(@PathVariable Long conversationId) {
-        return chatService.getMessagesForConversation(conversationId)
-                .stream()
-                .map(MessageDto::fromEntity)
-                .toList();
+        // TODO: Implement logic to fetch messages for the given conversationId
+        return List.of(
+                new MessageDto(1, "agent", "Hello, I'm ready to assist with your data analysis. Please provide your instructions and select a data source.", "https://lh3.googleusercontent.com/aida-public/AB6AXuA4n3DwFF_4CNdc8KTvA2uXnmTH-I7iEupK77SfzgVWYK6v-FjOSOhvjwEkGvqMN9B8r86A1Q-LF4YtROUFNBbWTtvCpBGN2DK3zy14M-iXKd9ou5NrsnOhjL8Qb6vSU3xNnmEfM5aRUyanRT44g-zl-AZjh8JUr9SsXWIYmXzPWm4KKzmR6Y8bagxnBuOGpO5-P2ub-KovZJqiPTtEUwfZm2mrz1tbfHs3Tg_gOYKxa2G35mcmStmYpeQjsIUKyDo9LryrblyB1-07", false)
+        );
     }
 
 

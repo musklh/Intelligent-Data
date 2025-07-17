@@ -80,7 +80,6 @@ const saveDataSource = async () => {
 
   const body: any = { ...activeDataSource };
   if (!isEditing) {
-    body.created = new Date().toISOString().split('T')[0];
     body.typeIcon = body.type === 'CSV' ? 'description' : (body.type === 'API' ? 'api' : 'storage');
     body.iconColor = body.type === 'CSV' ? 'text-green-500' : (body.type === 'API' ? 'text-purple-500' : 'text-blue-500');
     body.statusColor = body.status === 'Active' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
@@ -151,10 +150,9 @@ const refreshReport = async (id: number) => {
     if (!response.ok) throw new Error('Failed to start refresh.');
     
     // Optimistically update the UI
-    const task = reportTasks.value.find(t => t.id === id);
+    const task = reportTasks.value.find((t: ReportTask) => t.id === id);
     if (task) {
       task.status = 'Processing';
-      task.statusColor = 'bg-[var(--warning-bg)] text-[var(--warning-text)]';
     }
 
     // Poll for completion
@@ -301,9 +299,9 @@ const handleLogout = () => {
                     <td class="whitespace-nowrap px-6 py-4 text-sm font-medium text-[var(--text-primary)]">{{ task.name }}</td>
                     <td class="whitespace-nowrap px-6 py-4 text-sm text-[var(--text-secondary)]">{{ task.dataSource }}</td>
                     <td class="whitespace-nowrap px-6 py-4 text-sm text-[var(--text-secondary)]">{{ task.created }}</td>
-                    <td class="whitespace-nowrap px-6 py-4 text-sm text-[var(--text-secondary)]">{{ task.duration }}</td>
+                    <td class="whitespace-nowrap px-6 py-4 text-sm text-[var(--text-secondary)]">N/A</td>
                     <td class="whitespace-nowrap px-6 py-4">
-                      <span :class="['inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium', task.statusColor]">
+                      <span :class="['inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium', task.status === 'Completed' ? 'bg-green-100 text-green-800' : (task.status === 'Processing' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800')]">
                         {{ task.status }}
                       </span>
                     </td>

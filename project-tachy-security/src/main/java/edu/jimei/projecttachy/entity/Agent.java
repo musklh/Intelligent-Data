@@ -1,7 +1,6 @@
 package edu.jimei.projecttachy.entity;
 
 import jakarta.persistence.*;
-
 import java.util.List;
 
 @Entity
@@ -22,8 +21,10 @@ public class Agent {
     @Column(name = "compatible_sources", columnDefinition = "text[]")
     private List<String> compatibleSources;
 
-    @Column(name = "system_prompt")
+    @Column(name = "system_prompt", columnDefinition = "TEXT")
     private String systemPrompt;
+
+    // Getter & Setter methods
 
     public Long getId() {
         return id;
@@ -72,4 +73,4 @@ public class Agent {
     public void setSystemPrompt(String systemPrompt) {
         this.systemPrompt = systemPrompt;
     }
-} 
+}

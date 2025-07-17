@@ -27,9 +27,9 @@ public class DataSourceController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public DataSource create(@RequestBody DataSource ds) {
-        String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        User user = userRepository.findByName(username)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+        String userEmail = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("User not found for email: " + userEmail));
         ds.setUser(user);
         ds.setStatus("Inactive"); // 新建默认状态
         return dataSourceService.save(ds);

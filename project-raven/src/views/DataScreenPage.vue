@@ -1,7 +1,7 @@
 <template>
   <div class="flex h-screen bg-gray-900 text-white">
-    <!-- 使用统一的侧边栏组件 -->
-    <Sidebar />
+    <!-- 使用统一的侧边栏组件，并应用深色主题 -->
+    <Sidebar theme="dark" />
 
     <!-- Main content -->
     <div class="ml-72 flex-1 p-6 overflow-auto">

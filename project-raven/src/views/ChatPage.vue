@@ -39,29 +39,52 @@ const activeConversationId = ref<number | null>(null);
 const typingTimeouts = ref<Map<number, number>>(new Map());
 
 const fetchConversations = async () => {
-  const response = await fetch('/api/conversations')
-  conversations.value = await response.json()
-  if (conversations.value.length > 0) {
-    const activeConv = conversations.value.find(c => c.active) || conversations.value[0];
-    await switchConversation(activeConv.id);
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/conversations', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    if (!response.ok) throw new Error('Failed to fetch conversations');
+    conversations.value = await response.json();
+    if (conversations.value.length > 0) {
+      const activeConv = conversations.value.find(c => c.active) || conversations.value[0];
+      await switchConversation(activeConv.id);
+    }
+  } catch (error) {
+    console.error('Error fetching conversations:', error);
   }
 }
 
 const fetchMessages = async (conversationId: number) => {
-  const response = await fetch(`/api/conversations/${conversationId}/messages`)
+  const token = localStorage.getItem('token');
+  const response = await fetch(`/api/conversations/${conversationId}/messages`, {
+    headers: { 'Authorization': `Bearer ${token}` }
+  })
   messages.value = await response.json()
 }
 
 const fetchDataSourceOptions = async () => {
-  const response = await fetch('/api/datasources')
-  dataSourceOptions.value = (await response.json()).map((item: { id: number; name: string }) => ({
-      value: item.id,
-      label: item.name
-  }))
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/datasources', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    if (!response.ok) throw new Error('Failed to fetch data sources');
+    const data = await response.json();
+    dataSourceOptions.value = data.map((ds: any) => ({
+      value: ds.id,
+      label: ds.name
+    }));
+  } catch (error) {
+    console.error('Error fetching data sources:', error);
+  }
 }
 
 const fetchReportOptions = async () => {
-    const response = await fetch('/api/reports')
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/reports', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
     reportOptions.value = (await response.json()).map((item: { id: number; name: string; status: string }) => ({
         value: item.id,
         label: `${item.name} - ${item.status}`
@@ -69,8 +92,16 @@ const fetchReportOptions = async () => {
 }
 
 const fetchAgentOptions = async () => {
-  const response = await fetch('/api/agents')
-  agentOptions.value = await response.json()
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/agents', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    if (!response.ok) throw new Error('Failed to fetch agents');
+    agentOptions.value = await response.json();
+  } catch (error) {
+    console.error('Error fetching agents:', error);
+  }
 }
 
 // 切换会话
@@ -114,10 +145,12 @@ const sendMessage = async () => {
   const messageIndex = messages.value.length - 1;
 
   try {
+    const token = localStorage.getItem('token');
     const response = await fetch(`/api/conversations/${activeConversationId.value}/messages`, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
       },
       body: JSON.stringify({ 
         content: userMessage.content,

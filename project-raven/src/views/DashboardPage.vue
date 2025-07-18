@@ -31,10 +31,13 @@ const reportContentHtml = computed(() => {
 // 数据获取
 const fetchDashboardData = async () => {
   try {
+    const token = localStorage.getItem('token');
+    const headers = { 'Authorization': `Bearer ${token}` };
+
     const [statsRes, dataSourcesRes, reportsRes] = await Promise.all([
-      fetch('/api/stats'),
-      fetch('/api/datasources'),
-      fetch('/api/reports')
+      fetch('/api/stats', { headers }),
+      fetch('/api/datasources', { headers }),
+      fetch('/api/reports', { headers })
     ]);
 
     if (!statsRes.ok || !dataSourcesRes.ok || !reportsRes.ok) {
@@ -87,9 +90,13 @@ const saveDataSource = async () => {
   }
 
   try {
+    const token = localStorage.getItem('token');
     const response = await fetch(url, {
       method,
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
       body: JSON.stringify(body),
     });
 
@@ -108,7 +115,11 @@ const saveDataSource = async () => {
 const deleteDataSource = async (id: number) => {
   if (window.confirm('您确定要删除此数据源吗？')) {
     try {
-      const response = await fetch(`/api/datasources/${id}`, { method: 'DELETE' });
+      const token = localStorage.getItem('token');
+      const response = await fetch(`/api/datasources/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
       if (!response.ok) {
         throw new Error('Failed to delete data source');
       }
@@ -123,7 +134,10 @@ const deleteDataSource = async (id: number) => {
 // 报告操作
 const viewReport = async (id: number) => {
   try {
-    const response = await fetch(`/api/reports/${id}`);
+    const token = localStorage.getItem('token');
+    const response = await fetch(`/api/reports/${id}`, {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
     if (!response.ok) throw new Error('Failed to fetch report details.');
     activeReport.value = await response.json();
     isReportModalOpen.value = true;
@@ -147,7 +161,11 @@ const downloadReport = (report: ReportTask) => {
 
 const refreshReport = async (id: number) => {
   try {
-    const response = await fetch(`/api/reports/${id}/refresh`, { method: 'POST' });
+    const token = localStorage.getItem('token');
+    const response = await fetch(`/api/reports/${id}/refresh`, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
     if (!response.ok) throw new Error('Failed to start refresh.');
     
     // Optimistically update the UI
@@ -282,7 +300,7 @@ const closeReportModal = () => {
     </div>
 
     <!-- 数据源模态框 -->
-    <div v-if="isDataSourceModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 transition-opacity">
+    <div v-if="isDataSourceModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 transition-opacity">
       <div class="relative w-full max-w-lg rounded-xl border border-slate-200 bg-white p-8 shadow-lg">
         <h3 class="text-xl font-semibold text-slate-800 mb-6">{{ activeDataSource.id ? '编辑数据源' : '添加数据源' }}</h3>
         
@@ -320,7 +338,7 @@ const closeReportModal = () => {
     </div>
 
     <!-- 报告详情模态框 -->
-    <div v-if="isReportModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50" @click.self="closeReportModal">
+    <div v-if="isReportModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60" @click.self="closeReportModal">
         <div class="relative w-full max-w-3xl rounded-xl bg-white shadow-lg flex flex-col" style="max-height: 90vh;">
             <div class="flex items-center justify-between p-6 border-b border-slate-200">
                 <h3 class="text-xl font-semibold text-slate-800">{{ activeReport?.name }}</h3>

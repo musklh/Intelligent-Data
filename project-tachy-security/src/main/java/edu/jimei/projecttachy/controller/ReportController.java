@@ -1,12 +1,35 @@
 package edu.jimei.projecttachy.controller;
 
+import edu.jimei.projecttachy.entity.DataSource;
 import edu.jimei.projecttachy.entity.ReportTask;
+import edu.jimei.projecttachy.entity.User;
+import edu.jimei.projecttachy.repository.DataSourceRepository;
+import edu.jimei.projecttachy.repository.UserRepository;
 import edu.jimei.projecttachy.service.ReportTaskService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Instant;
 import java.util.List;
+import java.util.stream.Collectors;
+
+record ReportTaskDto(Long id, String name, String dataSource, String status, String content, Instant created, String duration) {
+    public static ReportTaskDto fromEntity(ReportTask task) {
+        return new ReportTaskDto(
+                task.getId(),
+                task.getName(),
+                task.getDataSource() != null ? task.getDataSource().getName() : null,
+                task.getStatus(),
+                task.getContent(),
+                task.getCreated(),
+                task.getDuration()
+        );
+    }
+}
+
+record CreateReportRequestDto(String name, Long dataSourceId) {}
 
 @RestController
 @RequestMapping("/api/reports")
@@ -14,32 +37,54 @@ public class ReportController {
     @Autowired
     private ReportTaskService reportTaskService;
 
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private DataSourceRepository dataSourceRepository;
+
     @GetMapping
-    public List<ReportTask> getAll() {
-        return reportTaskService.findAll();
+    public List<ReportTaskDto> getAll() {
+        return reportTaskService.findAll().stream()
+                .map(ReportTaskDto::fromEntity)
+                .collect(Collectors.toList());
     }
 
     @GetMapping("/{id}")
-    public ReportTask getById(@PathVariable Long id) {
-        return reportTaskService.findById(id).orElseThrow();
+    public ReportTaskDto getById(@PathVariable Long id) {
+        ReportTask task = reportTaskService.findById(id).orElseThrow();
+        return ReportTaskDto.fromEntity(task);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ReportTask create(@RequestBody ReportTask task) {
-        // The 'dataSource' field in ReportTask is just a string name for now.
-        // This will be used by the refresh/generation logic to find the actual DataSource entity.
-        if (task.getDataSource() == null || task.getDataSource().isEmpty()) {
-            throw new IllegalArgumentException("Data source name must be provided to create a report.");
+    public ReportTaskDto create(@RequestBody CreateReportRequestDto request) {
+        if (request.dataSourceId() == null) {
+            throw new IllegalArgumentException("Data source ID must be provided to create a report.");
         }
+        
+        DataSource dataSource = dataSourceRepository.findById(request.dataSourceId())
+                .orElseThrow(() -> new RuntimeException("DataSource not found: " + request.dataSourceId()));
+        
+        ReportTask task = new ReportTask();
+        task.setName(request.name());
+        task.setDataSource(dataSource);
         task.setStatus("Pending");
-        return reportTaskService.save(task);
+
+        String userEmail = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("User not found: " + userEmail));
+        task.setUser(user);
+
+        ReportTask savedTask = reportTaskService.save(task);
+        return ReportTaskDto.fromEntity(savedTask);
     }
 
     @PutMapping("/{id}")
-    public ReportTask update(@PathVariable Long id, @RequestBody ReportTask task) {
+    public ReportTaskDto update(@PathVariable Long id, @RequestBody ReportTask task) {
         task.setId(id);
-        return reportTaskService.save(task);
+        ReportTask updatedTask = reportTaskService.save(task);
+        return ReportTaskDto.fromEntity(updatedTask);
     }
 
     @DeleteMapping("/{id}")

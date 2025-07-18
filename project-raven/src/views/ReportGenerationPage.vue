@@ -23,12 +23,15 @@ const reportTasks = ref<ReportTask[]>([]);
 const isLoading = ref(true);
 const isModalOpen = ref(false);
 const dataSources = ref<DataSource[]>([]);
-const newReport = reactive({ name: '', dataSource: '' });
+const newReport = reactive({ name: '', dataSourceId: '' });
 
 const fetchReports = async () => {
   isLoading.value = true;
   try {
-    const response = await fetch('/api/reports');
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/reports', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
     if (!response.ok) throw new Error('Failed to fetch reports.');
     reportTasks.value = await response.json();
   } catch (error) {
@@ -41,7 +44,10 @@ const fetchReports = async () => {
 
 const fetchDataSources = async () => {
   try {
-    const response = await fetch('/api/datasources');
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/datasources', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
     if (!response.ok) throw new Error('Failed to fetch data sources.');
     dataSources.value = await response.json();
   } catch (error) {
@@ -61,7 +67,8 @@ const refreshReport = async (id: number) => {
   }
 
   try {
-    const response = await fetch(`/api/reports/${id}/refresh`, { method: 'POST' });
+    const token = localStorage.getItem('token');
+    const response = await fetch(`/api/reports/${id}/refresh`, { method: 'POST', headers: { 'Authorization': `Bearer ${token}` } });
     if (!response.ok) throw new Error('Failed to start refresh.');
     
     // 等待一段时间后刷新列表以获取最新状态
@@ -79,7 +86,7 @@ const refreshReport = async (id: number) => {
 
 const openCreateModal = () => {
   newReport.name = '';
-  newReport.dataSource = '';
+  newReport.dataSourceId = '';
   isModalOpen.value = true;
 };
 
@@ -88,14 +95,18 @@ const closeModal = () => {
 };
 
 const createReport = async () => {
-  if (!newReport.name || !newReport.dataSource) {
+  if (!newReport.name || !newReport.dataSourceId) {
     alert('Please fill in all fields.');
     return;
   }
   try {
+    const token = localStorage.getItem('token');
     const response = await fetch('/api/reports', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
       body: JSON.stringify(newReport),
     });
     if (!response.ok) throw new Error('Failed to create report.');
@@ -199,9 +210,9 @@ const getStatusClass = (status: string) => {
             </div>
             <div>
               <label for="data-source" class="block text-sm font-medium text-[var(--text-secondary)]">数据源</label>
-              <select id="data-source" v-model="newReport.dataSource" class="mt-1 block w-full rounded-md border-[var(--border-color)] shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+              <select id="data-source" v-model="newReport.dataSourceId" class="mt-1 block w-full rounded-md border-[var(--border-color)] shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
                 <option disabled value="">请选择一个</option>
-                <option v-for="ds in dataSources" :key="ds.id" :value="ds.name">{{ ds.name }}</option>
+                <option v-for="ds in dataSources" :key="ds.id" :value="ds.id">{{ ds.name }}</option>
               </select>
             </div>
           </div>

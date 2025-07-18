@@ -19,7 +19,7 @@ const error = ref('')
 const handleLogin = async () => {
   error.value = ''
   try {
-    const response = await fetch('/api/login', {
+    const response = await fetch('/api/auth/login', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -38,6 +38,9 @@ const handleLogin = async () => {
     const data = await response.json();
     console.log('Login successful, token:', data.token);
     
+    // 存储 token
+    localStorage.setItem('token', data.token);
+
     // 登录成功后跳转到仪表板
     router.push('/dashboard')
   } catch (err: any) {
@@ -50,7 +53,7 @@ const handleLogin = async () => {
 const handleRegister = async () => {
   error.value = ''
   try {
-    const response = await fetch('/api/register', {
+    const response = await fetch('/api/auth/register', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

@@ -3,6 +3,7 @@ package edu.jimei.projecttachy.util;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import java.security.Key;
@@ -29,7 +30,11 @@ public class JwtUtil {
                 .compact();
     }
 
-    public String getEmailFromToken(String token) {
+    public String extractUsername(String token) {
+        return getEmailFromToken(token);
+    }
+
+    private String getEmailFromToken(String token) {
         Key key = Keys.hmacShaKeyFor(jwtSecret.getBytes());
         Claims claims = Jwts.parserBuilder()
                 .setSigningKey(key)
@@ -38,6 +43,11 @@ public class JwtUtil {
                 .getBody();
         
         return claims.getSubject();
+    }
+
+    public boolean validateToken(String token, UserDetails userDetails) {
+        final String username = extractUsername(token);
+        return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
     }
 
     public boolean validateToken(String token) {

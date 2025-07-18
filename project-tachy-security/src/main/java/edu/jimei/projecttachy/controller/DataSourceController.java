@@ -6,10 +6,23 @@ import edu.jimei.projecttachy.repository.UserRepository;
 import edu.jimei.projecttachy.service.DataSourceService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Instant;
 import java.util.List;
+import java.util.stream.Collectors;
+
+// DTOs
+record DataSourceDto(Long id, String name, String type, String status, Instant created) {
+    public static DataSourceDto fromEntity(DataSource ds) {
+        return new DataSourceDto(ds.getId(), ds.getName(), ds.getType(), ds.getStatus(), ds.getCreated());
+    }
+}
+
+record DataSourceRequest(String name, String type, String status) {}
+
 
 @RestController
 @RequestMapping("/api/datasources")
@@ -20,25 +33,45 @@ public class DataSourceController {
     private UserRepository userRepository;
 
     @GetMapping
-    public List<DataSource> getAll() {
-        return dataSourceService.findAll();
+    public List<DataSourceDto> getAll() {
+        return dataSourceService.findAll().stream()
+                .map(DataSourceDto::fromEntity)
+                .collect(Collectors.toList());
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public DataSource create(@RequestBody DataSource ds) {
+    public DataSourceDto create(@RequestBody DataSourceRequest request) {
         String userEmail = SecurityContextHolder.getContext().getAuthentication().getName();
         User user = userRepository.findByEmail(userEmail)
                 .orElseThrow(() -> new RuntimeException("User not found for email: " + userEmail));
+
+        DataSource ds = new DataSource();
+        ds.setName(request.name());
+        ds.setType(request.type());
+        ds.setStatus(request.status());
         ds.setUser(user);
-        ds.setStatus("Inactive"); // 新建默认状态
-        return dataSourceService.save(ds);
+        
+        DataSource savedDs = dataSourceService.save(ds);
+        return DataSourceDto.fromEntity(savedDs);
     }
 
     @PutMapping("/{id}")
-    public DataSource update(@PathVariable Long id, @RequestBody DataSource ds) {
-        ds.setId(id);
-        return dataSourceService.save(ds);
+    public DataSourceDto update(@PathVariable Long id, @RequestBody DataSourceRequest request) {
+        DataSource existingDs = dataSourceService.findById(id)
+                .orElseThrow(() -> new RuntimeException("DataSource not found with id: " + id));
+
+        String userEmail = SecurityContextHolder.getContext().getAuthentication().getName();
+        if (!existingDs.getUser().getEmail().equals(userEmail)) {
+            throw new AccessDeniedException("You do not have permission to edit this data source.");
+        }
+
+        existingDs.setName(request.name());
+        existingDs.setType(request.type());
+        existingDs.setStatus(request.status());
+
+        DataSource updatedDs = dataSourceService.save(existingDs);
+        return DataSourceDto.fromEntity(updatedDs);
     }
 
     @DeleteMapping("/{id}")
@@ -48,7 +81,9 @@ public class DataSourceController {
     }
 
     @GetMapping("/{id}")
-    public DataSource getById(@PathVariable Long id) {
-        return dataSourceService.findById(id).orElseThrow();
+    public DataSourceDto getById(@PathVariable Long id) {
+        return dataSourceService.findById(id)
+                .map(DataSourceDto::fromEntity)
+                .orElseThrow();
     }
 } 

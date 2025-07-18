@@ -41,9 +41,11 @@ public class ReportTaskService {
         reportTask.setStatus("Processing");
         reportTaskRepository.save(reportTask);
 
-        // 3. Find the associated data source by name (as per current entity design)
-        DataSource dataSource = dataSourceRepository.findByName(reportTask.getDataSource())
-                .orElseThrow(() -> new EntityNotFoundException("DataSource not found with name: " + reportTask.getDataSource()));
+        // 3. Get the associated data source directly from the report task
+        DataSource dataSource = reportTask.getDataSource();
+        if (dataSource == null) {
+            throw new IllegalStateException("ReportTask with id " + taskId + " does not have an associated data source.");
+        }
 
         // 4. Build the prompt for the AI
         String prompt = String.format(

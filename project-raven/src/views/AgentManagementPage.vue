@@ -22,7 +22,10 @@ let activeAgent = reactive<Agent>({ ...initialAgent });
 
 const fetchAgents = async () => {
   try {
-    const response = await fetch('/api/agents');
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/agents', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
     if (!response.ok) {
       throw new Error('Network response was not ok');
     }
@@ -50,7 +53,11 @@ const deleteAgent = async (id: number) => {
   }
 
   try {
-    const response = await fetch(`/api/agents/${id}`, { method: 'DELETE' });
+    const token = localStorage.getItem('token');
+    const response = await fetch(`/api/agents/${id}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
     if (!response.ok) {
       // 如果后端返回错误信息，可以尝试解析并显示
       const errorData = await response.json().catch(() => ({ message: '删除智能体失败。' }));

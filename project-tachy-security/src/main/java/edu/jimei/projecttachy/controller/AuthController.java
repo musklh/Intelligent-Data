@@ -15,7 +15,7 @@ record RegisterResponse(String message, Long userId) {}
 record ErrorResponse(String message) {}
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/auth")
 public class AuthController {
 
     @Autowired

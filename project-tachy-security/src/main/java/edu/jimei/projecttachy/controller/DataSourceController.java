@@ -63,7 +63,23 @@ public class DataSourceController {
                 .orElseThrow();
     }
 
+    @PutMapping("/{id}")
+    public DataSourceDto update(@PathVariable Long id, @RequestBody DataSourceRequest request) {
+        DataSource existingDs = dataSourceService.findById(id)
+                .orElseThrow(() -> new RuntimeException("DataSource not found with id: " + id));
 
+        String userEmail = SecurityContextHolder.getContext().getAuthentication().getName();
+        if (!existingDs.getUser().getEmail().equals(userEmail)) {
+            throw new AccessDeniedException("You do not have permission to edit this data source.");
+        }
+
+        existingDs.setName(request.name());
+        existingDs.setType(request.type());
+        existingDs.setStatus(request.status());
+
+        DataSource updatedDs = dataSourceService.save(existingDs);
+        return DataSourceDto.fromEntity(updatedDs);
+    }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)

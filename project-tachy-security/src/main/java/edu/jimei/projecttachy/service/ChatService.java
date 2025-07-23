@@ -63,20 +63,6 @@ public class ChatService {
      * @return 生成的智能体消息
      */
     @Transactional
-    /*
-     * 根据用户输入生成并返回 agent 的回复消息。
-     *
-     * 该方法首先查找或创建一个对话，然后保存用户的消息，
-     * 并根据提供的数据源或报告构建上下文字符串。
-     * 接着调用 AI 模型，使用上下文和用户消息获取 agent 的回复，
-     * 最后保存并返回 agent 的回复消息。
-     *
-     * @param conversationId 对话的 ID，用于查找或创建对话
-     * @param userContent 用户消息的内容，用于创建用户消息和调用 AI 模型
-     * @param dataSourceId 数据源的 ID，用于构建上下文字符串
-     * @param reportId 报告的 ID，用于构建上下文字符串
-     * @return 返回保存的 agent 回复消息对象
-     */
     public Message generateResponse(Long conversationId, String userContent, Long dataSourceId, Long reportId) {
         // 1. Find the conversation.
         Conversation conversation = conversationRepository.findById(conversationId)
@@ -137,6 +123,17 @@ public class ChatService {
         return messageRepository.save(agentMessage);
     }
 
+    private Conversation createNewConversation(String userContent) {
+        Conversation newConversation = new Conversation();
+        // In a real app, user ID would come from the security context
+        newConversation.setUserId(1L);
+
+        String title = userContent.length() > 50 ? userContent.substring(0, 50) + "..." : userContent;
+        newConversation.setTitle(title);
+
+        return conversationRepository.save(newConversation);
+    }
+
     @Transactional
     public void selectAgentForConversation(Long conversationId, Long agentId) {
         Conversation conversation = conversationRepository.findById(conversationId)
@@ -147,16 +144,5 @@ public class ChatService {
 
         conversation.setAgent(agent);
         conversationRepository.save(conversation);
-    }
-
-    private Conversation createNewConversation(String userContent) {
-        Conversation newConversation = new Conversation();
-        // In a real app, user ID would come from the security context
-        newConversation.setUserId(1L); 
-        
-        String title = userContent.length() > 50 ? userContent.substring(0, 50) + "..." : userContent;
-        newConversation.setTitle(title);
-        
-        return conversationRepository.save(newConversation);
     }
 } 

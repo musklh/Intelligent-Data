@@ -64,4 +64,4 @@ public class DataScreenService {
 
         return List.of(widget);
     }
-} 
+}

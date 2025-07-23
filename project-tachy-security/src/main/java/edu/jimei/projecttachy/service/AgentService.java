@@ -26,7 +26,10 @@ public class AgentService {
     public AgentService(AgentRepository agentRepository) {
         this.agentRepository = agentRepository;
     }
-
+    /**
+     * 查询所有智能体
+     * @return 所有智能体的DTO列表
+     */
     public List<AgentDto> findAllAgents() {
         return agentRepository.findAll().stream()
                 .map(this::convertToDto)

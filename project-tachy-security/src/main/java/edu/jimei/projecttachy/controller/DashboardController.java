@@ -23,8 +23,8 @@ public class DashboardController {
         int reportCount = reportTaskService.findAll().size();
         // 其他统计项可按需扩展
         return List.of(
-            new Stat("Total Data Sources Connected", String.valueOf(dataSourceCount)),
-            new Stat("Reports Completed", String.valueOf(reportCount))
+            new Stat("连接的数据源总数", String.valueOf(dataSourceCount)),
+            new Stat("已完成的报告", String.valueOf(reportCount))
         );
     }
 } 

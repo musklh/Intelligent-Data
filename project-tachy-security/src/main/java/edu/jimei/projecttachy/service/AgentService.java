@@ -45,7 +45,7 @@ public class AgentService {
         Agent existingAgent = agentRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Agent not found with id: " + id));
 
-        // Update fields from DTO
+        // 从DTO更新字段
         existingAgent.setName(agentDto.name());
         existingAgent.setDescription(agentDto.description());
         existingAgent.setAvatarUrl(agentDto.avatarUrl());

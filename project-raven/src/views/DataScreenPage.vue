@@ -117,19 +117,103 @@ function getMockData(): WidgetData[] {
     ]
   };
 
+  const radarChartOption: EChartsOption = {
+    title: { text: '核心Agent能力评估', left: 'center', textStyle: chartTitleStyle },
+    tooltip: { trigger: 'item' },
+    legend: { data: ['分析Agent', '报告Agent'], bottom: 5, textStyle: chartTextStyle },
+    radar: {
+      indicator: [
+        { name: '数据处理', max: 100 },
+        { name: '逻辑推理', max: 100 },
+        { name: '语言表达', max: 100 },
+        { name: '稳定性', max: 100 },
+        { name: '响应速度', max: 100 }
+      ],
+      axisName: {
+          color: '#e5e7eb'
+      }
+    },
+    series: [{
+      name: 'Agent能力对比',
+      type: 'radar',
+      data: [
+        { value: [95, 80, 85, 90, 75], name: '分析Agent' },
+        { value: [70, 75, 95, 85, 90], name: '报告Agent' }
+      ]
+    }]
+  };
+
+  const gaugeChartOption: EChartsOption = {
+      title: { text: '系统平均响应（ms）', left: 'center', textStyle: chartTitleStyle },
+      series: [{
+          type: 'gauge',
+          center: ['50%', '60%'],
+          axisLine: {
+              lineStyle: {
+                  width: 20,
+                  color: [
+                      [0.3, '#67e8f9'],
+                      [0.7, '#38bdf8'],
+                      [1, '#ef4444']
+                  ]
+              }
+          },
+          pointer: {
+              itemStyle: {
+                  color: 'auto'
+              }
+          },
+          axisTick: {
+              distance: -20,
+              length: 8,
+              lineStyle: {
+                  color: '#fff',
+                  width: 2
+              }
+          },
+          splitLine: {
+              distance: -20,
+              length: 20,
+              lineStyle: {
+                  color: '#fff',
+                  width: 4
+              }
+          },
+          axisLabel: {
+              color: 'inherit',
+              distance: 30,
+              fontSize: 14
+          },
+          detail: {
+              valueAnimation: true,
+              formatter: '{value} ms',
+              color: 'inherit',
+              fontSize: 20
+          },
+          data: [{
+              value: 480
+          }]
+      }]
+  };
+
 
   return [
     // Row 1
-    { id: 'stat1', x: 0, y: 0, w: 3, h: 2, type: 'stat', value: 38, label: '智能体总数' },
-    { id: 'stat2', x: 3, y: 0, w: 3, h: 2, type: 'stat', value: 15, label: '数据源' },
-    { id: 'stat3', x: 6, y: 0, w: 3, h: 2, type: 'stat', value: 128, label: '生成报表数' },
-    { id: 'stat4', x: 9, y: 0, w: 3, h: 2, type: 'stat', value: 76, label: '活跃用户' },
+    { id: 'stat1', x: 0, y: 0, w: 2, h: 2, type: 'stat', value: 38, label: '智能体总数' },
+    { id: 'stat2', x: 2, y: 0, w: 2, h: 2, type: 'stat', value: 15, label: '数据源' },
+    { id: 'stat3', x: 4, y: 0, w: 2, h: 2, type: 'stat', value: 128, label: '生成报表数' },
+    { id: 'stat4', x: 6, y: 0, w: 2, h: 2, type: 'stat', value: 76, label: '活跃用户' },
+    { id: 'stat5', x: 8, y: 0, w: 2, h: 2, type: 'stat', value: '99.8%', label: '调用成功率' },
+    { id: 'stat6', x: 10, y: 0, w: 2, h: 2, type: 'stat', value: '620ms', label: '平均响应' },
     // Row 2
-    { id: 'barChart', x: 0, y: 2, w: 8, h: 4, type: 'chart', option: barChartOption },
-    { id: 'pieChart', x: 8, y: 2, w: 4, h: 4, type: 'chart', option: pieChartOption },
+    { id: 'barChart', x: 0, y: 2, w: 7, h: 4, type: 'chart', option: barChartOption },
+    { id: 'pieChart', x: 7, y: 2, w: 5, h: 4, type: 'chart', option: pieChartOption },
     // Row 3
-    { id: 'lineChart', x: 0, y: 6, w: 6, h: 4, type: 'chart', option: lineChartOption },
-    { id: 'stackedBarChart', x: 6, y: 6, w: 6, h: 4, type: 'chart', option: stackedBarChartOption },
+    { id: 'lineChart', x: 0, y: 6, w: 4, h: 4, type: 'chart', option: lineChartOption },
+    { id: 'stackedBarChart', x: 4, y: 6, w: 4, h: 4, type: 'chart', option: stackedBarChartOption },
+    { id: 'radarChart', x: 8, y: 6, w: 4, h: 4, type: 'chart', option: radarChartOption },
+    // Row 4
+    { id: 'gaugeChart', x: 0, y: 10, w: 4, h: 3, type: 'chart', option: gaugeChartOption },
   ];
 }
 

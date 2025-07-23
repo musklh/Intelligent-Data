@@ -139,34 +139,3 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { computed } from 'vue';
-import { useRouter, useRoute } from 'vue-router';
-
-const props = defineProps({
-  theme: {
-    type: String,
-    default: 'light', // 'light' or 'dark'
-  },
-});
-
-const router = useRouter();
-const route = useRoute();
-
-const currentRoute = computed(() => route.path);
-
-const handleLogout = () => {
-  router.push('/');
-};
-</script>
-
-<style scoped>
-/* 确保CSS变量在组件中可用 */
-:root {
-  --primary-color: #4f46e5;
-  --secondary-color: #f3f4f6;
-  --text-primary: #1f2937;
-  --text-secondary: #6b7280;
-  --border-color: #e5e7eb;
-}
-</style> 

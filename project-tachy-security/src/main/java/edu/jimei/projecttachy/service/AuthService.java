@@ -13,6 +13,10 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.Optional;
 
+/**
+ * 认证服务类，负责用户认证、授权和用户管理相关业务逻辑
+ * 实现了Spring Security的UserDetailsService接口，提供用户加载功能
+ */
 @Service
 public class AuthService implements UserDetailsService {
 
@@ -25,6 +29,12 @@ public class AuthService implements UserDetailsService {
     @Autowired
     private JwtUtil jwtUtil;
 
+    /**
+     * 根据用户名（邮箱）加载用户信息，实现Spring Security的用户认证接口
+     * @param email 用户邮箱，作为登录用户名
+     * @return UserDetails Spring Security用户详情对象
+     * @throws UsernameNotFoundException 当用户不存在时抛出
+     */
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         User user = userRepository.findByEmail(email)
@@ -33,6 +43,13 @@ public class AuthService implements UserDetailsService {
                 new ArrayList<>());
     }
     
+    /**
+     * 用户认证方法，验证用户凭据并生成JWT令牌
+     * @param email 用户邮箱
+     * @param password 用户密码
+     * @return String 生成的JWT令牌
+     * @throws RuntimeException 当用户不存在或密码错误时抛出
+     */
     public String authenticate(String email, String password) {
         Optional<User> userOpt = userRepository.findByEmail(email);
         
@@ -51,11 +68,25 @@ public class AuthService implements UserDetailsService {
         return jwtUtil.generateToken(email);
     }
 
+    /**
+     * 根据邮箱获取用户信息
+     * @param email 用户邮箱
+     * @return User 用户实体对象
+     * @throws RuntimeException 当用户不存在时抛出
+     */
     public User getUserByEmail(String email) {
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("用户不存在"));
     }
 
+    /**
+     * 用户注册方法，创建新用户并加密存储密码
+     * @param name 用户姓名
+     * @param email 用户邮箱
+     * @param password 用户密码（明文）
+     * @return User 新创建的用户实体对象
+     * @throws RuntimeException 当邮箱已被注册或输入验证失败时抛出
+     */
     public User register(String name, String email, String password) {
         // 检查邮箱是否已存在
         if (userRepository.findByEmail(email).isPresent()) {
@@ -83,4 +114,4 @@ public class AuthService implements UserDetailsService {
         
         return userRepository.save(user);
     }
-} 
+}

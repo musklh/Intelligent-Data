@@ -47,7 +47,19 @@
         <span class="material-icons">smart_toy</span>
         <span class="text-sm font-medium">智能助手</span>
       </a>
-      
+
+      <a
+          @click="router.push('/screen')"
+          :class="[
+          'flex items-center gap-3 rounded-lg px-4 py-3 transition-colors cursor-pointer',
+          currentRoute === '/screen'
+            ? (theme === 'dark' ? 'bg-gray-700 text-white' : 'bg-[var(--secondary-color)] text-[var(--primary-color)]')
+            : (theme === 'dark' ? 'text-gray-400 hover:bg-gray-700 hover:text-white' : 'text-[var(--text-secondary)] hover:bg-slate-100 hover:text-[var(--text-primary)]')
+        ]"
+      >
+        <span class="material-icons">bar_chart</span>
+        <span class="text-sm font-medium">数据大屏</span>
+      </a>
 
       <a 
         @click="router.push('/reports')" 

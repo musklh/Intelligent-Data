@@ -106,39 +106,7 @@
         'mt-auto flex items-center gap-3 rounded-lg border p-3',
         theme === 'dark' ? 'border-gray-700' : 'border-[var(--border-color)]'
       ]"
-    >
-      <img alt="User Avatar" class="h-10 w-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOcd2PQneGnvjzSPZcFlioYtm5dSWX4GKtZCJSnkhKjIdOEyRZbgeyr6hCor0kAnAHO4C__XW7gn-7pp8Ih2HbVik8J_ZFXF6--GcSZBTr89sJc1UiCkayAZiQrRSFs2wtRxGRPpi104ZBnewuaRpmx_-15O9Z99gn6xZ-mtJhXkWsUDPEDOomj66SFFtqCNNWe1vHQVu4Ed0JnEU71vRWc9Fy0cCE19aLTp9gJkM_pDZE7RRFygaG2S1y8CWf6UP4Dps0W0uIPvic"/>
-      <div>
-        <p 
-          :class="[
-            'text-sm font-medium',
-            theme === 'dark' ? 'text-white' : 'text-[var(--text-primary)]'
-          ]"
-        >
-          Olivia Martin
-        </p>
-        <p 
-          :class="[
-            'text-xs',
-            theme === 'dark' ? 'text-gray-400' : 'text-[var(--text-secondary)]'
-          ]"
-        >
-          olivia.martin@example.com
-        </p>
-      </div>
-      <button 
-        @click="handleLogout" 
-        :class="[
-          'ml-auto',
-          theme === 'dark' ? 'text-gray-400 hover:text-white' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-        ]"
-      >
-        <span class="material-icons text-xl">logout</span>
-      </button>
-    </div>
-  </div>
-</template>
-<script setup lang="ts">
+
 import { computed } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 

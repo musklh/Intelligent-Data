@@ -24,3 +24,4 @@
   "include": ["vite.config.ts"]
 }
 // This file is used by the Vite bundler to configure TypeScript compilation.
+// It is not used by the TypeScript compiler directly, hence the `noEmit` option.

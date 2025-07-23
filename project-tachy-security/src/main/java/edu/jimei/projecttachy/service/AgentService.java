@@ -19,7 +19,10 @@ import java.util.stream.Collectors;
 public class AgentService {
 
     private final AgentRepository agentRepository;
-
+    /**
+     * 构造函数，注入AgentRepository依赖
+     * @param agentRepository 智能体数据访问接口
+     */
     public AgentService(AgentRepository agentRepository) {
         this.agentRepository = agentRepository;
     }

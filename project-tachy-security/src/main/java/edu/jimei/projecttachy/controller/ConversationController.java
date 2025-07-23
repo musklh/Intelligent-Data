@@ -46,19 +46,5 @@ public class ConversationController {
         );
     }
 
-    @GetMapping("/{conversationId}/messages")
-    public List<MessageDto> getMessages(@PathVariable Long conversationId) {
-        // TODO: Implement logic to fetch messages for the given conversationId
-        return List.of(
-                new MessageDto(1, "agent", "Hello, I'm ready to assist with your data analysis. Please provide your instructions and select a data source.", "https://lh3.googleusercontent.com/aida-public/AB6AXuA4n3DwFF_4CNdc8KTvA2uXnmTH-I7iEupK77SfzgVWYK6v-FjOSOhvjwEkGvqMN9B8r86A1Q-LF4YtROUFNBbWTtvCpBGN2DK3zy14M-iXKd9ou5NrsnOhjL8Qb6vSU3xNnmEfM5aRUyanRT44g-zl-AZjh8JUr9SsXWIYmXzPWm4KKzmR6Y8bagxnBuOGpO5-P2ub-KovZJqiPTtEUwfZm2mrz1tbfHs3Tg_gOYKxa2G35mcmStmYpeQjsIUKyDo9LryrblyB1-07", false)
-        );
-    }
-
-
-    @PostMapping("/{conversationId}/agent")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void selectAgent(@PathVariable Long conversationId, @RequestBody AgentSelectionRequest request) {
-        chatService.selectAgentForConversation(conversationId, request.agentId());
-    }
 
 } 

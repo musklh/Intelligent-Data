@@ -11,6 +11,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+/**
+ * 智能体服务类，负责处理智能体相关的业务逻辑
+ * 包括智能体的查询、创建、更新和删除等操作
+ */
 @Service
 public class AgentService {
 

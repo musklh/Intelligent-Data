@@ -49,7 +49,7 @@ public class DataScreenService {
         Map<String, Object> chartOption = new HashMap<>();
         chartOption.put("title", title);
         chartOption.put("tooltip", tooltip);
-        chartOption.put("series", Arrays.asList(series));
+        chartOption.put("series",  List.of(series));
 
 
         // --- Widget Layout Info ---

@@ -12,11 +12,11 @@ import java.util.Date;
 @Component
 public class JwtUtil {
 
-    @Value("${jwt.secret:myDefaultSecretKeyForJwtTokenGeneration12345}")
-    private String jwtSecret;
-
     @Value("${jwt.expiration:86400000}") // 24小时，单位毫秒
     private long jwtExpiration;
+
+    @Value("${jwt.secret:myDefaultSecretKeyForJwtTokenGeneration12345}")
+    private String jwtSecret;
 
     public String generateToken(String email) {
         Date expiration = new Date(System.currentTimeMillis() + jwtExpiration);
@@ -45,11 +45,6 @@ public class JwtUtil {
         return claims.getSubject();
     }
 
-    public boolean validateToken(String token, UserDetails userDetails) {
-        final String username = extractUsername(token);
-        return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
-    }
-
     public boolean validateToken(String token) {
         try {
             Key key = Keys.hmacShaKeyFor(jwtSecret.getBytes());
@@ -70,8 +65,13 @@ public class JwtUtil {
                 .build()
                 .parseClaimsJws(token)
                 .getBody();
-        
+
         return claims.getExpiration();
+    }
+
+    public boolean validateToken(String token, UserDetails userDetails) {
+        final String username = extractUsername(token);
+        return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
     }
 
     public boolean isTokenExpired(String token) {

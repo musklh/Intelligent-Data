@@ -123,17 +123,6 @@ public class ChatService {
         return messageRepository.save(agentMessage);
     }
 
-    private Conversation createNewConversation(String userContent) {
-        Conversation newConversation = new Conversation();
-        // In a real app, user ID would come from the security context
-        newConversation.setUserId(1L);
-
-        String title = userContent.length() > 50 ? userContent.substring(0, 50) + "..." : userContent;
-        newConversation.setTitle(title);
-
-        return conversationRepository.save(newConversation);
-    }
-
     @Transactional
     public void selectAgentForConversation(Long conversationId, Long agentId) {
         Conversation conversation = conversationRepository.findById(conversationId)
@@ -144,5 +133,16 @@ public class ChatService {
 
         conversation.setAgent(agent);
         conversationRepository.save(conversation);
+    }
+
+    private Conversation createNewConversation(String userContent) {
+        Conversation newConversation = new Conversation();
+        // In a real app, user ID would come from the security context
+        newConversation.setUserId(1L);
+
+        String title = userContent.length() > 50 ? userContent.substring(0, 50) + "..." : userContent;
+        newConversation.setTitle(title);
+
+        return conversationRepository.save(newConversation);
     }
 } 

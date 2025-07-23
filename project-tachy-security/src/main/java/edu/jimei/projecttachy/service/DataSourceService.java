@@ -10,5 +10,11 @@ import java.util.Optional;
 
 @Service
 public class DataSourceService {
+    @Autowired
+    private DataSourceRepository dataSourceRepository;
 
+    public List<DataSource> findAll() { return dataSourceRepository.findAll(); }
+    public DataSource save(DataSource ds) { return dataSourceRepository.save(ds); }
+    public void delete(Long id) { dataSourceRepository.deleteById(id); }
+    public Optional<DataSource> findById(Long id) { return dataSourceRepository.findById(id); }
 } 

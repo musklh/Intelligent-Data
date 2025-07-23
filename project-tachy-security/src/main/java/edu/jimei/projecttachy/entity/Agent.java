@@ -10,19 +10,19 @@ public class Agent {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private String description;
+
     @Column(nullable = false)
     private String name;
 
-    private String description;
+    @Column(name = "system_prompt", columnDefinition = "TEXT")
+    private String systemPrompt;
 
     @Column(name = "avatar_url")
     private String avatarUrl;
 
     @Column(name = "compatible_sources", columnDefinition = "text[]")
     private List<String> compatibleSources;
-
-    @Column(name = "system_prompt", columnDefinition = "TEXT")
-    private String systemPrompt;
 
     // Getter & Setter methods
 

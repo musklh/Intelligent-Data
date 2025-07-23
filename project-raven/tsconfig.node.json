@@ -26,3 +26,4 @@
 // This file is used by the Vite bundler to configure TypeScript compilation.
 // It is not used by the TypeScript compiler directly, hence the `noEmit` option.
 // The `tsBuildInfoFile` option is set to a temporary location to avoid conflicts with other TypeScript projects.
+// The `verbatimModuleSyntax` option is used to ensure that the module syntax is preserved as-is, which is important for Vite's bundling process.

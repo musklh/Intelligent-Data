@@ -56,6 +56,19 @@ public class DataSourceController {
         return DataSourceDto.fromEntity(savedDs);
     }
 
+    @GetMapping("/{id}")
+    public DataSourceDto getById(@PathVariable Long id) {
+        return dataSourceService.findById(id)
+                .map(DataSourceDto::fromEntity)
+                .orElseThrow();
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        dataSourceService.delete(id);
+    }
+
     @PutMapping("/{id}")
     public DataSourceDto update(@PathVariable Long id, @RequestBody DataSourceRequest request) {
         DataSource existingDs = dataSourceService.findById(id)
@@ -74,16 +87,4 @@ public class DataSourceController {
         return DataSourceDto.fromEntity(updatedDs);
     }
 
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id) {
-        dataSourceService.delete(id);
-    }
-
-    @GetMapping("/{id}")
-    public DataSourceDto getById(@PathVariable Long id) {
-        return dataSourceService.findById(id)
-                .map(DataSourceDto::fromEntity)
-                .orElseThrow();
-    }
 } 

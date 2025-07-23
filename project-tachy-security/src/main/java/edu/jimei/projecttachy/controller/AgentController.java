@@ -37,16 +37,6 @@ public class AgentController {
         return agentService.createAgent(agentDto);
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<AgentDto> updateAgent(@PathVariable Long id, @RequestBody AgentDto agentDto) {
-        try {
-            AgentDto updatedAgent = agentService.updateAgent(id, agentDto);
-            return ResponseEntity.ok(updatedAgent);
-        } catch (Exception e) {
-            return ResponseEntity.notFound().build();
-        }
-    }
-
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public ResponseEntity<Void> deleteAgent(@PathVariable Long id) {
@@ -57,4 +47,16 @@ public class AgentController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<AgentDto> updateAgent(@PathVariable Long id, @RequestBody AgentDto agentDto) {
+        try {
+            AgentDto updatedAgent = agentService.updateAgent(id, agentDto);
+            return ResponseEntity.ok(updatedAgent);
+        } catch (Exception e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+
 } 

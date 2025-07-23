@@ -81,15 +81,17 @@ public class AgentService {
     }
 
     /**
-     * 删除智能体
-     * @param id 智能体ID
-     * @throws EntityNotFoundException 当智能体不存在时抛出
+     * 将AgentDto转换为Agent实体
+     * @param agentDto 智能体DTO对象
+     * @return 智能体实体对象
      */
-    public void deleteAgent(Long id) {
-        if (!agentRepository.existsById(id)) {
-            throw new EntityNotFoundException("Agent not found with id: " + id);
-        }
-        agentRepository.deleteById(id);
+    private Agent convertToEntity(AgentDto agentDto) {
+        Agent agent = new Agent();
+        agent.setName(agentDto.name());
+        agent.setDescription(agentDto.description());
+        agent.setAvatarUrl(agentDto.avatarUrl());
+        agent.setCompatibleSources(agentDto.compatibleSources());
+        return agent;
     }
 
     /**
@@ -108,16 +110,16 @@ public class AgentService {
     }
 
     /**
-     * 将AgentDto转换为Agent实体
-     * @param agentDto 智能体DTO对象
-     * @return 智能体实体对象
+     * 删除智能体
+     * @param id 智能体ID
+     * @throws EntityNotFoundException 当智能体不存在时抛出
      */
-    private Agent convertToEntity(AgentDto agentDto) {
-        Agent agent = new Agent();
-        agent.setName(agentDto.name());
-        agent.setDescription(agentDto.description());
-        agent.setAvatarUrl(agentDto.avatarUrl());
-        agent.setCompatibleSources(agentDto.compatibleSources());
-        return agent;
+    public void deleteAgent(Long id) {
+        if (!agentRepository.existsById(id)) {
+            throw new EntityNotFoundException("Agent not found with id: " + id);
+        }
+        agentRepository.deleteById(id);
     }
+
+
 }

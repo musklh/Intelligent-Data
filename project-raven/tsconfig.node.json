@@ -23,4 +23,3 @@
   },
   "include": ["vite.config.ts"]
 }
-// This file is used by the Vite bundler to configure TypeScript compilation.

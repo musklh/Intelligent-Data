@@ -47,12 +47,12 @@
         <span class="material-icons">smart_toy</span>
         <span class="text-sm font-medium">智能助手</span>
       </a>
-      
-      <a 
-        @click="router.push('/screen')" 
-        :class="[
+
+      <a
+          @click="router.push('/screen')"
+          :class="[
           'flex items-center gap-3 rounded-lg px-4 py-3 transition-colors cursor-pointer',
-          currentRoute === '/screen' 
+          currentRoute === '/screen'
             ? (theme === 'dark' ? 'bg-gray-700 text-white' : 'bg-[var(--secondary-color)] text-[var(--primary-color)]')
             : (theme === 'dark' ? 'text-gray-400 hover:bg-gray-700 hover:text-white' : 'text-[var(--text-secondary)] hover:bg-slate-100 hover:text-[var(--text-primary)]')
         ]"
@@ -60,7 +60,7 @@
         <span class="material-icons">bar_chart</span>
         <span class="text-sm font-medium">数据大屏</span>
       </a>
-      
+
       <a 
         @click="router.push('/reports')" 
         :class="[
@@ -109,16 +109,16 @@
     >
       <img alt="User Avatar" class="h-10 w-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOcd2PQneGnvjzSPZcFlioYtm5dSWX4GKtZCJSnkhKjIdOEyRZbgeyr6hCor0kAnAHO4C__XW7gn-7pp8Ih2HbVik8J_ZFXF6--GcSZBTr89sJc1UiCkayAZiQrRSFs2wtRxGRPpi104ZBnewuaRpmx_-15O9Z99gn6xZ-mtJhXkWsUDPEDOomj66SFFtqCNNWe1vHQVu4Ed0JnEU71vRWc9Fy0cCE19aLTp9gJkM_pDZE7RRFygaG2S1y8CWf6UP4Dps0W0uIPvic"/>
       <div>
-        <p 
-          :class="[
+        <p
+            :class="[
             'text-sm font-medium',
             theme === 'dark' ? 'text-white' : 'text-[var(--text-primary)]'
           ]"
         >
           Olivia Martin
         </p>
-        <p 
-          :class="[
+        <p
+            :class="[
             'text-xs',
             theme === 'dark' ? 'text-gray-400' : 'text-[var(--text-secondary)]'
           ]"
@@ -126,9 +126,9 @@
           olivia.martin@example.com
         </p>
       </div>
-      <button 
-        @click="handleLogout" 
-        :class="[
+      <button
+          @click="handleLogout"
+          :class="[
           'ml-auto',
           theme === 'dark' ? 'text-gray-400 hover:text-white' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
         ]"
@@ -138,7 +138,6 @@
     </div>
   </div>
 </template>
-
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
@@ -169,4 +168,4 @@ const handleLogout = () => {
   --text-secondary: #6b7280;
   --border-color: #e5e7eb;
 }
-</style> 
+</style>

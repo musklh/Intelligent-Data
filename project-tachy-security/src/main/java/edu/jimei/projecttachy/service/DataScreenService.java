@@ -67,7 +67,7 @@ public class DataScreenService {
         Map<String, Object> chartOption = new HashMap<>();
         chartOption.put("title", title);
         chartOption.put("tooltip", tooltip);
-        chartOption.put("series",  List.of(series));
+        chartOption.put("series",  Arrays.asList(series));
 
         // --- Widget Layout Info --- 配置图表组件布局信息
         Map<String, Object> widget = new HashMap<>();

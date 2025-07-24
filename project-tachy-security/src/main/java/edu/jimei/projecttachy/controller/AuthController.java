@@ -59,4 +59,5 @@ public class AuthController {
                     .body(new ErrorResponse(e.getMessage()));
         }
     }
+
 } 
